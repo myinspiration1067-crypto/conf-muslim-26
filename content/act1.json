@@ -793,40 +793,76 @@
               "then": [
                 {
                   "say": [
-                    "Lain kali aku menang! Pergi la hantar nasi lemak tu."
-                  ]
-                }
-              ],
-              "else": [
-                {
-                  "say": [
-                    "Eh, Danial! Nak ke mana tu?",
-                    "Oh, nak hantar nasi lemak? Tapi sebelum tu, jom lawan! Tengok siapa lagi hebat!"
+                    "Rematch? Tangkap Kata, 30 seconds!"
                   ]
                 },
                 {
-                  "say": [
-                    "Hah? Tiba-tiba je? Baiklah, aku terima cabaran kau!"
+                  "minigame": "duel",
+                  "then": [
+                    {
+                      "say": [
+                        "Fine, you win. This time."
+                      ]
+                    }
                   ],
-                  "who": "player"
-                },
-                {
-                  "minigame": "duel"
+                  "else": [
+                    {
+                      "say": [
+                        "Hah! Told you. Rematch?"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "set": "duel"
                 },
                 {
                   "say": [
-                    "Hmph, okay okay, kau menang kali ni.",
-                    "Eh, kau dengar tak orang cakap pasal Hafiz? Semua orang kat Jalan Ayam Pilah tengah bercerita."
+                    "By the way, Hafiz left his bicycle outside. There's something in the basket. Go look, don't guess."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "Danial! You walk so slowly. Scared I'll beat you again?"
                   ]
                 },
                 {
                   "say": [
-                    "(Jalan Ayam Pilah... gerai Uncle Sharvin pun kat sana. Turun bawah.)"
+                    "Again? You cheated last time!"
                   ],
                   "who": "player"
+                },
+                {
+                  "say": [
+                    "Eh, check first before you accuse me! Come, Tangkap Kata. 30 seconds!"
+                  ]
+                },
+                {
+                  "minigame": "duel",
+                  "then": [
+                    {
+                      "say": [
+                        "Fine, you win. This time."
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": [
+                        "Hah! Told you. Rematch?"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "set": "duel"
+                },
+                {
+                  "say": [
+                    "By the way, Hafiz left his bicycle outside. There's something in the basket. Go look, don't guess."
+                  ]
                 }
               ]
             }
@@ -1411,29 +1447,35 @@
   },
   "minigames": {
     "duel": {
-      "type": "match",
-      "title": "Lawan! Nana's Duel",
-      "prompt": "Tutorial: match each control to what it does.",
-      "pairs": [
-        [
-          "Arrow keys / WASD",
-          "Walk"
-        ],
-        [
-          "Space / E",
-          "Talk, read, pick up"
-        ],
-        [
-          "▼",
-          "Something you can check"
-        ],
-        [
-          "★",
-          "A clue about Hafiz"
-        ]
+      "type": "catch",
+      "title": "Tangkap Kata (Catch the Words)",
+      "seconds": 30,
+      "good": [
+        "Are you okay?",
+        "Let me help.",
+        "I'm sorry.",
+        "Let's check first.",
+        "Well done!",
+        "Cikgu, my friend needs help."
       ],
-      "source": "Controls tutorial",
-      "success": "Okay okay, kau menang!"
+      "bad": [
+        "Pemalas!",
+        "Don't tell anyone, but...",
+        "I heard that he...",
+        "Haha, look at him!",
+        "But it's true!",
+        "I didn't say his name."
+      ],
+      "player": {
+        "name": "Danial",
+        "img": "assets/danial.png"
+      },
+      "rival": {
+        "name": "Nana",
+        "img": "assets/nana.png",
+        "speed": 140,
+        "mistake": 0.2
+      }
     },
     "boss": {
       "type": "quiz",
@@ -1564,16 +1606,16 @@
   },
   "sprites": {
     "danial": {
-      "w": 28,
-      "h": 48
+      "w": 16,
+      "h": 20
     },
     "nana": {
-      "w": 28,
-      "h": 48
+      "w": 16,
+      "h": 20
     },
     "airil": {
-      "w": 28,
-      "h": 48
+      "w": 16,
+      "h": 20
     }
   }
 }

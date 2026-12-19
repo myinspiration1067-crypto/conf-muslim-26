@@ -100,3 +100,7 @@ ol.done { margin: 0 0 12px; padding-left: 24px; color: var(--good); }
 .cine.fx-flash.on { animation: cine-flash 0.4s 1; }
 @keyframes cine-shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-4px, 2px); } 50% { transform: translate(3px, -2px); } 75% { transform: translate(-2px, -3px); } }
 @keyframes cine-flash { 0% { background: #fff; } 100% { background: #000; } }
+
+canvas.catch { width: 100%; max-width: 720px; image-rendering: pixelated; border: 3px solid var(--line); display: block; margin: 8px auto; }
+.catch-pad { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.catch-pad .btn { min-width: 64px; }

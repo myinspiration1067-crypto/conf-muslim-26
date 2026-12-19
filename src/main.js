@@ -107,7 +107,7 @@ class World extends Phaser.Scene {
     this.player = this.physics.add.sprite(sx * T + T / 2, sy * T + T / 2, tex(`${pk}-walk`) ? `${pk}-walk` : 'player', 0);
     this.player.charKey = pk; this.facing = 'down';
     this.playerHead = this.fitChar(this.player, pk);
-    { const { w, h } = sizeOf(pk); if (w === 16 && h === 16) this.player.body.setSize(10, 7).setOffset(3, 9); else this.player.body.setSize(w * 0.5, h * 0.16).setOffset(w * 0.25, h * 0.84); }
+    { const { w, h } = sizeOf(pk); if (w === 16 && h === 16) this.player.body.setSize(10, 7).setOffset(3, 9); else this.player.body.setSize(10, 6).setOffset((w - 10) / 2, h - 7); }
     this.player.body.setCollideWorldBounds(true);
     this.physics.add.collider(this.player, walls);
     this.physics.world.setBounds(0, 0, W * T, H * T);
@@ -136,9 +136,8 @@ class World extends Phaser.Scene {
 
   // Size a character so its feet sit at the bottom of its tile. Returns how high above y the head is.
   fitChar(s, key) {
-    const { w, h } = sizeOf(key);
-    if (w === 16 && h === 16) { s.setDisplaySize(T, T); return T * 0.5; }
-    const k = T / 28; s.setDisplaySize(w * k * 1.15, h * k * 1.15);
+    const { w, h } = sizeOf(key), k = T / 16; // same pixel scale as the tiles
+    s.setDisplaySize(w * k, h * k);
     s.setOrigin(0.5, 1 - (T / 2) / s.displayHeight);
     return s.displayHeight - T / 2;
   }

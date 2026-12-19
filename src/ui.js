@@ -136,6 +136,7 @@ export function minigame(g) {
   if (g.type === 'order') return order(g);
   if (g.type === 'match') return match(g);
   if (g.type === 'quiz') return quiz(g);
+  if (g.type === 'catch') return catchWords(g);
   return Promise.resolve(true);
 }
 
@@ -203,4 +204,83 @@ export async function cinematic(def, name, lines, fx) {
   wrap.classList.remove('on');
   await new Promise((r) => setTimeout(r, 300));
   clearInterval(tick); removeEventListener('resize', onResize); wrap.remove();
+}
+
+// Tangkap Kata: words fall for g.seconds; the player and a CPU rival race to catch good words (+1) and dodge bad ones (-1).
+// g = { title, seconds, good: [...], bad: [...], player: {name, img}, rival: {name, img, speed, mistake} }  resolves true if the player wins.
+function catchWords(g) {
+  return new Promise((resolve) => {
+    const box = open(`<h2>${esc(g.title)}</h2><canvas class="catch" width="480" height="270"></canvas>
+      <div class="catch-pad"><button class="btn" data-d="-1">◀</button><span class="status">← → or A / D to move</span><button class="btn" data-d="1">▶</button></div>`, true);
+    const cv = box.querySelector('canvas'), ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    const status = box.querySelector('.status');
+    const load = (src) => { const i = new Image(); i.src = src; return i; };
+    const me = { x: 160, dir: 0, score: 0, img: load(g.player.img), speed: 190, name: g.player.name };
+    const cpu = { x: 320, score: 0, img: load(g.rival.img), speed: g.rival.speed || 140, name: g.rival.name, target: null };
+    const GROUND = 250, CH = 40, CW = 32;
+    let words = [], t = 0, spawn = 0, last = performance.now(), done = false;
+    const keys = (e, v) => {
+      const k = e.key.toLowerCase();
+      if (k === 'arrowleft' || k === 'a') { me.dir = v ? -1 : me.dir === -1 ? 0 : me.dir; e.preventDefault(); e.stopImmediatePropagation(); }
+      if (k === 'arrowright' || k === 'd') { me.dir = v ? 1 : me.dir === 1 ? 0 : me.dir; e.preventDefault(); e.stopImmediatePropagation(); }
+    };
+    const kd = (e) => keys(e, true), ku = (e) => keys(e, false);
+    window.addEventListener('keydown', kd, true); window.addEventListener('keyup', ku, true);
+    box.querySelectorAll('.catch-pad .btn').forEach((b) => {
+      const d = +b.dataset.d;
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); me.dir = d; });
+      ['pointerup', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => { if (me.dir === d) me.dir = 0; }));
+    });
+    const pick = () => {
+      const live = words.filter((w) => !w.gone && w.y < GROUND - CH);
+      const pool = Math.random() < (g.rival.mistake ?? 0.2) ? live : live.filter((w) => w.good);
+      cpu.target = pool.sort((a, b) => Math.abs(a.x - cpu.x) - Math.abs(b.x - cpu.x))[0] || null;
+    };
+    const frame = (now) => {
+      if (done) return;
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; spawn -= dt;
+      if (spawn <= 0) {
+        spawn = 0.75 + Math.random() * 0.4;
+        const good = Math.random() < 0.55, list = good ? g.good : g.bad, text = list[Math.floor(Math.random() * list.length)];
+        ctx.font = 'bold 12px Courier New'; const w = ctx.measureText(text).width + 12;
+        words.push({ text, good, w, x: 10 + w / 2 + Math.random() * (480 - w - 20), y: -10, v: 55 + Math.random() * 35 });
+      }
+      me.x = Math.max(16, Math.min(464, me.x + me.dir * me.speed * dt));
+      if (!cpu.target || cpu.target.gone || cpu.target.y > GROUND) pick();
+      if (cpu.target) { const d = cpu.target.x - cpu.x; cpu.x += Math.sign(d) * Math.min(Math.abs(d), cpu.speed * dt); }
+      for (const w of words) {
+        if (w.gone) continue;
+        w.y += w.v * dt;
+        if (w.y > GROUND + 10) { w.gone = true; continue; }
+        if (w.y > GROUND - CH - 4) for (const p of [me, cpu]) {
+          if (!w.gone && Math.abs(p.x - w.x) < w.w / 2 + CW / 2 - 6) { w.gone = true; p.score += w.good ? 1 : -1; w.by = p; }
+        }
+      }
+      words = words.filter((w) => !w.gone || (w.by && (w.fx = (w.fx || 0) + dt) < 0.5));
+      // draw
+      ctx.fillStyle = '#9fd3ff'; ctx.fillRect(0, 0, 480, 270); ctx.fillStyle = '#62a852'; ctx.fillRect(0, GROUND, 480, 20);
+      ctx.font = 'bold 12px Courier New'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const w of words) {
+        if (w.by) { ctx.fillStyle = w.good ? '#2e9e5a' : '#c0392b'; ctx.fillText(w.good ? '+1' : '-1', w.by.x, GROUND - CH - 12 - w.fx * 30); continue; }
+        ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#28201e'; ctx.lineWidth = 2;
+        ctx.fillRect(w.x - w.w / 2, w.y - 10, w.w, 20); ctx.strokeRect(w.x - w.w / 2, w.y - 10, w.w, 20);
+        ctx.fillStyle = '#28201e'; ctx.fillText(w.text, w.x, w.y);
+      }
+      for (const p of [cpu, me]) if (p.img.complete) ctx.drawImage(p.img, 0, 0, 16, 20, Math.round(p.x - CW / 2), GROUND - CH, CW, CH);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#28201e'; ctx.font = 'bold 14px Courier New';
+      ctx.fillText(`${me.name} ${me.score}`, 8, 14); ctx.textAlign = 'right'; ctx.fillText(`${cpu.name} ${cpu.score}`, 472, 14);
+      ctx.textAlign = 'center'; ctx.fillText(`${Math.max(0, Math.ceil(g.seconds - t))}s`, 240, 14);
+      if (t >= g.seconds) return end();
+      requestAnimationFrame(frame);
+    };
+    const end = () => {
+      done = true; window.removeEventListener('keydown', kd, true); window.removeEventListener('keyup', ku, true);
+      const win = me.score > cpu.score;
+      status.innerHTML = `<strong>${esc(me.name)} ${me.score} : ${cpu.score} ${esc(cpu.name)}</strong>`;
+      const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = 'Continue';
+      b.onclick = () => { close(); resolve(win); }; status.after(b); b.focus();
+    };
+    let count = 3; status.textContent = 'Ready... 3';
+    const cd = setInterval(() => { count -= 1; if (count > 0) status.textContent = `Ready... ${count}`; else { clearInterval(cd); status.textContent = '← → or A / D to move'; last = performance.now(); requestAnimationFrame(frame); } }, 700);
+  });
 }
