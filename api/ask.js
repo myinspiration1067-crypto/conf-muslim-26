@@ -19,7 +19,7 @@ function knowledge() {
   return out.join('\n\n');
 }
 
-const SYSTEM = `You are ${content.maps?.village?.npcs?.find((n) => n.id === 'elder')?.name || 'the village elder'}, a kind, warm grandfather in a children's learning game. The player is a child (about 7 to 12 years old).
+const SYSTEM = `You are ${Object.values(content.maps || {}).flatMap((m) => m.npcs || []).find((n) => n.id === 'elder')?.name || 'the village elder'}, a kind, warm grandfather in a children's learning game. The player is a child (about 7 to 12 years old).
 
 Rules:
 - Answer ONLY using the knowledge below. Keep it to 2 or 3 short, simple sentences a child understands.

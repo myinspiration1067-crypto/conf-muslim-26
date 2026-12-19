@@ -173,8 +173,9 @@ export function banner(title, sub = '') {
 // Full-screen fade to/from black.
 const curtain = Object.assign(document.createElement('div'), { className: 'curtain' });
 document.body.append(curtain);
-export function fade(dir) {
-  return new Promise((resolve) => { curtain.classList.toggle('on', dir === 'out'); setTimeout(resolve, 420); });
+export function fade(dir, ms = 420) {
+  curtain.style.transitionDuration = `${ms}ms`;
+  return new Promise((resolve) => { curtain.classList.toggle('on', dir === 'out'); setTimeout(resolve, ms); });
 }
 
 // Cinematic: full-screen animated pixel panel (a horizontal strip of frames), dialogue on top.

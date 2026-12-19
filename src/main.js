@@ -92,6 +92,9 @@ class World extends Phaser.Scene {
     this.player.body.setCollideWorldBounds(true);
     this.physics.add.collider(this.player, walls);
     this.physics.world.setBounds(0, 0, W * T, H * T);
+    // Open edges: walking off a side with a neighbour (map.edges.left/right/up/down) moves into that map.
+    const e = m.edges || {};
+    this.physics.world.setBoundsCollision(!e.left, !e.right, !e.up, !e.down);
 
     // Zoom to fill the screen; small rooms are centred instead of stuck in a corner.
     const cam = this.cameras.main;
@@ -204,6 +207,17 @@ class World extends Phaser.Scene {
     if (dx) this.player.setFlipX(dx < 0);
     if (dx || dy) this.animate(this.player, dx ? 'side' : dy < 0 ? 'up' : 'down'); else this.stand(this.player);
     this.player.setDepth(this.player.y);
+
+    // Edge transitions: keep the cross-axis position, arrive on the matching edge of the neighbour.
+    const e = this.map.edges || {}, p = this.player;
+    const dims = (id) => [content.maps[id].layout[0].length, content.maps[id].layout.length];
+    const [tx, ty] = [Math.floor(p.x / T), Math.floor(p.y / T)];
+    let edge = null;
+    if (e.left && p.x < 4) edge = [e.left, (w, h) => [w - 1, Math.min(ty, h - 1)]];
+    else if (e.right && p.x > this.W * T - 4) edge = [e.right, (w, h) => [0, Math.min(ty, h - 1)]];
+    else if (e.up && p.y < 4) edge = [e.up, (w, h) => [Math.min(tx, w - 1), h - 1]];
+    else if (e.down && p.y > this.H * T - 4) edge = [e.down, (w, h) => [Math.min(tx, w - 1), 0]];
+    if (edge) { const [to, at] = edge; p.body.setVelocity(0, 0); run(this, [{ goto: to, at: at(...dims(to)), fast: true }]); return; }
 
     // Doors / exits: only fire after the player has stepped off every exit once (so you don't bounce back on arrival).
     const [px, py] = this.tileOfPlayer();

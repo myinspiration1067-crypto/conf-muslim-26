@@ -60,7 +60,7 @@ async function step(S, st, ctx) {
   if (st.set) { state.flags.add(st.set); return; }
   if (st.unset) { state.flags.delete(st.unset); return; }
   if (st.if) { const branch = has(st.if, total) ? st.then : st.else; for (const s of branch || []) await step(S, s, ctx); return; }
-  if (st.goto) { await fade('out'); await sc.changeMap(st.goto, st.at); await fade('in'); return; }
+  if (st.goto) { await fade('out', st.fast ? 160 : undefined); await sc.changeMap(st.goto, st.at); await fade('in', st.fast ? 160 : undefined); return; }
   if (st.move) return sc.walk(st.move, st.to, st.speed);
   if (st.face) return sc.face(st.face, st.dir);
   if (st.emote) return sc.emote(st.emote, st.icon || '!');

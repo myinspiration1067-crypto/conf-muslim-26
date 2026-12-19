@@ -8,7 +8,7 @@ Team build for the Conf Muslim '26 Hackathon (Sat 19 Dec 2026, Sunway University
 
 ## How it's built
 
-- **Engine** (`src/main.js`, Phaser 3): tile maps from text layouts, buildings with doors into other maps, NPCs, 3-direction walk cycles, depth sorting, camera that fits any room size, phone d-pad.
+- **Engine** (`src/main.js`, Phaser 3): one-screen tile maps (16x9) stitched into a bigger world through `edges` (walk off a side into the neighbour map), tile maps from text layouts, buildings with doors into other maps, NPCs, 3-direction walk cycles, depth sorting, camera that fits any room size, phone d-pad.
 - **Scripts** (`src/script.js`): every conversation, quest and cutscene is a list of steps in `content/act1.json`: dialogue, minigames, walking, emotes, camera pans, fades, title cards, screen shake, flags and conditions, map changes, trigger zones, and **cinematics** (full-screen animated pixel close-ups with dialogue).
 - **Minigames** (`src/ui.js`): put-in-order, match-pairs, multiple-choice quiz; new types slot in.
 - **Ask Tok Wan** (`api/ask.js`): Vercel function calling Nebius Token Factory (DeepSeek V4.1 Flash). Answers only from the game's own sourced content, cites the source, and redirects ruling questions to parents or an ustaz.
