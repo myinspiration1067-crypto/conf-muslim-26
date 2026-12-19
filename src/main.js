@@ -20,6 +20,7 @@ const TILES = {
   ' ': { solid: true },
 };
 const ART = ['player', 'elder', 'girl', 'man', 'grass', 'path', 'tree', 'house', 'masjid', 'water', 'flower', 'floor', 'wall', 'carpet', 'mihrab'];
+const CHARS = ['player', 'elder', 'girl', 'man'];
 const totalStars = content.totalStars ?? Object.keys(content.minigames).length;
 
 class World extends Phaser.Scene {
@@ -36,12 +37,17 @@ class World extends Phaser.Scene {
   preload() {
     this.load.on('loaderror', () => {});
     for (const k of ART) if (!this.textures.exists(k)) this.load.image(k, `assets/${k}.png`);
+    for (const k of CHARS) if (!this.textures.exists(`${k}-walk`)) this.load.spritesheet(`${k}-walk`, `assets/${k}-walk.png`, { frameWidth: 16, frameHeight: 16 });
   }
 
   create() {
     const m = this.map, rows = m.layout, H = rows.length, W = rows[0].length;
     this.W = W; this.H = H;
     const tex = (k) => k && this.textures.exists(k);
+    for (const k of CHARS) {
+      if (!tex(`${k}-walk`) || this.anims.exists(`${k}-down`)) continue;
+      ['down', 'up', 'side'].forEach((dir, i) => this.anims.create({ key: `${k}-${dir}`, frames: this.anims.generateFrameNumbers(`${k}-walk`, { frames: [i * 3 + 1, i * 3, i * 3 + 2, i * 3] }), frameRate: 8, repeat: -1 }));
+    }
     const walls = this.physics.add.staticGroup();
     this.cameras.main.setBackgroundColor(m.background || '#0b0c10');
 
@@ -65,7 +71,8 @@ class World extends Phaser.Scene {
       const [nx, ny] = state.npcPos[n.id] || [n.x, n.y];
       const px = nx * T + T / 2, py = ny * T + T / 2;
       const key = n.sprite || 'man';
-      const sprite = tex(key) ? this.add.image(px, py, key).setDisplaySize(T, T) : this.add.rectangle(px, py, T * 0.7, T * 0.85, 0xffffff);
+      const sprite = tex(`${key}-walk`) ? this.add.sprite(px, py, `${key}-walk`, 0).setDisplaySize(T, T) : tex(key) ? this.add.image(px, py, key).setDisplaySize(T, T) : this.add.rectangle(px, py, T * 0.7, T * 0.85, 0xffffff);
+      sprite.charKey = key;
       sprite.setDepth(py);
       const zone = this.add.zone(px, py, T * 0.8, T * 0.8); walls.add(zone);
       const label = this.add.text(px, py - T * 0.75, n.name, { fontFamily: 'Courier New', fontSize: '11px', color: '#fff', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9000);
@@ -79,7 +86,8 @@ class World extends Phaser.Scene {
 
     // Player
     const [sx, sy] = this.spawn;
-    this.player = this.physics.add.image(sx * T + T / 2, sy * T + T / 2, tex('player') ? 'player' : '__WHITE').setDisplaySize(T, T);
+    this.player = this.physics.add.sprite(sx * T + T / 2, sy * T + T / 2, tex('player-walk') ? 'player-walk' : 'player', 0).setDisplaySize(T, T);
+    this.player.charKey = 'player'; this.facing = 'down';
     this.player.body.setSize(10, 7).setOffset(3, 9);
     this.player.body.setCollideWorldBounds(true);
     this.physics.add.collider(this.player, walls);
@@ -127,13 +135,16 @@ class World extends Phaser.Scene {
     const go = (prop, to) => new Promise((resolve) => {
       const from = s[prop]; const dist = Math.abs(to - from) / T; if (!dist) return resolve();
       if (prop === 'x') s.setFlipX(to < from);
+      this.animate(s, prop === 'x' ? 'side' : to < from ? 'up' : 'down');
       this.tweens.add({
         targets: s, [prop]: to, duration: dist * speed,
         onUpdate: () => { s.setDepth(s.y); if (t.isPlayer) s.body.reset(s.x, s.y); else { t.label.setPosition(s.x, s.y - T * 0.75); t.markText.setPosition(s.x, s.y - T * 1.2); } },
         onComplete: resolve,
       });
     });
+    s.scripted = true;
     await go('x', tx * T + T / 2); await go('y', ty * T + T / 2);
+    s.scripted = false; this.stand(s);
     if (!t.isPlayer) {
       t.zone.setPosition(s.x, s.y); t.zone.body.updateFromGameObject(); state.npcPos[id] = [tx, ty];
       t.markText.setPosition(s.x, s.y - T * 1.2);
@@ -141,7 +152,10 @@ class World extends Phaser.Scene {
     }
   }
 
-  face(id, dir) { this.target(id)?.sprite.setFlipX(dir === 'left'); }
+  animate(s, dir) { if (s.anims && this.anims.exists(`${s.charKey}-${dir}`)) { s.lastDir = dir; s.play(`${s.charKey}-${dir}`, true); } }
+  stand(s) { if (s.anims) { s.stop(); s.setFrame({ down: 0, up: 3, side: 6 }[s.lastDir || 'down']); } }
+
+  face(id, dir) { const s = this.target(id)?.sprite; if (!s) return; s.lastDir = dir === 'up' || dir === 'down' ? dir : 'side'; s.setFlipX(dir === 'left'); this.stand(s); }
 
   emote(id, icon) {
     const t = this.target(id); if (!t) return;
@@ -173,19 +187,22 @@ class World extends Phaser.Scene {
     if (state.busy || isOpen()) return;
     const n = this.nearest(); if (!n) return;
     const dx = n.sprite.x - this.player.x; if (Math.abs(dx) > 4) this.player.setFlipX(dx < 0);
+    const ddx = this.player.x - n.sprite.x, ddy = this.player.y - n.sprite.y;
+    n.sprite.lastDir = Math.abs(ddx) > Math.abs(ddy) ? 'side' : ddy < 0 ? 'up' : 'down'; n.sprite.setFlipX(ddx < 0); this.stand(n.sprite);
     run(this, n.talk || [{ say: ['...'] }], { npc: n.id });
   }
 
   tileOfPlayer() { return [Math.floor(this.player.x / T), Math.floor((this.player.y + 6) / T)]; }
 
   update() {
-    if (state.busy) { this.player.body.setVelocity(0, 0); return; }
+    if (state.busy) { this.player.body.setVelocity(0, 0); if (!this.player.scripted) this.stand(this.player); return; }
     const k = this.keys, t = touch, v = 140;
     const dx = (k.LEFT.isDown || k.A.isDown || t.left ? -1 : 0) + (k.RIGHT.isDown || k.D.isDown || t.right ? 1 : 0);
     const dy = (k.UP.isDown || k.W.isDown || t.up ? -1 : 0) + (k.DOWN.isDown || k.S.isDown || t.down ? 1 : 0);
     this.player.body.setVelocity(dx * v, dy * v);
     if (dx && dy) this.player.body.velocity.normalize().scale(v);
     if (dx) this.player.setFlipX(dx < 0);
+    if (dx || dy) this.animate(this.player, dx ? 'side' : dy < 0 ? 'up' : 'down'); else this.stand(this.player);
     this.player.setDepth(this.player.y);
 
     // Doors / exits: only fire after the player has stepped off every exit once (so you don't bounce back on arrival).

@@ -250,6 +250,49 @@ def masjid(S, w=6, h=4):
                     im.putpixel((x, y), ((110, 72, 44) if ax == W // 2 - 6 else (120, 190, 220)) + (255,))
     return im
 
+
+# ---------- walk-cycle sheets ----------
+# 9 frames per character: down(idle, stepA, stepB), up(...), side(...) facing right. The game flips side frames for left.
+HAIR = {"boy": "k", "elder": "w", "girl": "t", "man": "k"}
+FEET_A, FEET_B = "....offo.ooo....", "....ooo.offo...."
+
+def legs(grid, which):
+    g = list(grid)
+    if which == 1: g[14] = FEET_A
+    if which == 2: g[14] = FEET_B
+    if which:  # swing the hands a little
+        for i, row in enumerate(g):
+            if "osb" in row or "osr" in row or "osg" in row:
+                g[i] = row.replace("os", "o" + ("b" if "b" in row else "r" if "r" in row else "g"), 1) if which == 1 else row[::-1].replace("os", "o" + ("b" if "b" in row else "r" if "r" in row else "g"), 1)[::-1]
+                break
+    return g
+
+def back(grid, hair):
+    g = list(grid)
+    for i in range(1, 8):
+        g[i] = "".join(hair if c in "seS" else c for c in g[i])
+    return g
+
+def side(grid):
+    g = list(grid)
+    for i in range(1, 8):
+        if "e" in g[i]:
+            row = g[i].replace("e", "s")
+            last = max(j for j, c in enumerate(row) if c == "s")
+            g[i] = row[:last - 1] + "e" + row[last:]
+    return g
+
+def sheet(grid_fn, kind, S, clothes=None):
+    base = grid_fn()
+    views = [base, back(base, HAIR[kind]), side(base)]
+    im = Image.new("RGBA", (T * 9, T), (0, 0, 0, 0))
+    for v, view in enumerate(views):
+        for f in range(3):
+            fr = sprite(legs(view, f), S, clothes)
+            if f: fr = fr.transform(fr.size, Image.AFFINE, (1, 0, 0, 0, 1, 1))  # 1px bob on steps
+            im.alpha_composite(fr, (T * (v * 3 + f), 0))
+    return im
+
 # ---------- preview ----------
 def scene(S, cols=18, rows=11):
     im = Image.new("RGBA", (cols * T, rows * T))
@@ -282,6 +325,8 @@ def build(k, out="public/assets"):
     S = STYLES[k]; os.makedirs(out, exist_ok=True)
     assets = {"player": sprite(boy(), S), "elder": sprite(elder(), S), "girl": sprite(girl(), S), "man": sprite(man(), S, {"b": S["robe2"], "B": S["wood"]}),
               "grass": grass(S), "path": path(S), "floor": floor(S), "wall": wall(S), "carpet": carpet(S), "mihrab": mihrab(S), "masjid": masjid(S), "tree": tree(S), "water": water(S), "flower": flower(S), "house": house(S)}
+    sheets = {"player": (boy, "boy", None), "elder": (elder, "elder", None), "girl": (girl, "girl", None), "man": (man, "man", {"b": S["robe2"], "B": S["wood"]})}
+    for name, (fn, kind, cl) in sheets.items(): sheet(fn, kind, S, cl).save(f"{out}/{name}-walk.png")
     for name, im in assets.items(): im.save(f"{out}/{name}.png")
     print("built", k, list(assets))
 

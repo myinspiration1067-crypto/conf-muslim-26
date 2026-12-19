@@ -6,11 +6,17 @@ Team build for the Conf Muslim '26 Hackathon (Sat 19 Dec 2026, Sunway University
 
 **Live:** https://conf-muslim-26.vercel.app (every push to `main` redeploys)
 
+## How it's built
+
+- **Engine** (`src/main.js`, Phaser 3): tile maps from text layouts, buildings with doors into other maps, NPCs, 3-direction walk cycles, depth sorting, camera that fits any room size, phone d-pad.
+- **Scripts** (`src/script.js`): every conversation, quest and cutscene is a list of steps in `content/act1.json`: dialogue, minigames, walking, emotes, camera pans, fades, title cards, screen shake, flags and conditions, map changes, trigger zones, and **cinematics** (full-screen animated pixel close-ups with dialogue).
+- **Minigames** (`src/ui.js`): put-in-order, match-pairs, multiple-choice quiz; new types slot in.
+- **Ask Tok Wan** (`api/ask.js`): Vercel function calling Nebius Token Factory (DeepSeek V4.1 Flash). Answers only from the game's own sourced content, cites the source, and redirects ruling questions to parents or an ustaz.
+- **Art** (`scripts/art/gen.py`, `scripts/art/cine.py`): every sprite, tile, building, walk cycle and cinematic is drawn in Python code. No third-party art.
+
 ## Team workflow
 
-- **Content team:** edit only `content/act1.json`. Replace every `PLACEHOLDER`. Each minigame is one of three types: `order` (put steps in order), `match` (pairs, Arabic works), `quiz` (multiple choice, `answer` is the 0-based index of the right choice). Every minigame needs a real `source`. NPC `x`/`y` are tile positions on a 30×20 map (keep them off houses/trees; ask before moving).
-- **Art:** drop PNGs into `public/assets/` with these exact names and they replace the coloured blocks: `player.png`, `npc.png` (tinted per NPC colour; a white/light base sprite works best), `grass.png`, `path.png`, `tree.png`, `house.png`, `water.png`, `flower.png`. Square, ideally 16×16 or 32×32, pixel art. Note the licence of each pack (CC0 preferred) for the README.
-- **Run locally:** `npm install`, then `npm run dev`. The elder needs `vercel dev` (or the live site) because it calls `/api/ask`.
+The content team describes the story, characters and minigame ideas; Claude (coding agent) turns them into maps, scripts and mechanics. Sources for every fact come from the content team.
 
 ## Submission checklist (cutoff 15:30 MYT, aim for 14:50)
 

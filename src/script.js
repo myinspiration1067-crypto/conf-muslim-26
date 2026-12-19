@@ -16,7 +16,9 @@
 //   { "hide": "npcId" } / { "show": "npcId" }
 //   { "ask": true }                      open "ask the elder" (Nebius) for the current NPC
 //   { "shake": 300 }                     camera shake
-import { say, minigame, askElder, banner, fade } from './ui.js';
+//   { "cinematic": "id", "say": [...], "who": "npcId", "fx": "shake" | "flash" }   full-screen animated pixel panel with dialogue
+//   { "face": "npcId", "dir": "up" | "down" | "left" | "right" }
+import { say, minigame, askElder, banner, fade, cinematic } from './ui.js';
 
 export const state = { flags: new Set(), stars: new Set(), npcPos: {}, hidden: new Set(), busy: false };
 let queue = Promise.resolve();
@@ -51,6 +53,7 @@ async function step(S, st, ctx) {
   const total = sc.totalStars;
   const nameOf = (id) => (id === 'player' ? sc.content.player.name : sc.npcById(id)?.name ?? id);
 
+  if (st.cinematic) return cinematic(sc.content.cinematics[st.cinematic], nameOf(st.who ?? ctx.npc ?? ''), st.say || [], st.fx);
   if (st.say) return say(nameOf(st.who ?? ctx.npc ?? ''), st.say);
   if (st.minigame) return minigame(sc.content.minigames[st.minigame]);
   if (st.star) { state.stars.add(st.star); sc.hud(); return; }

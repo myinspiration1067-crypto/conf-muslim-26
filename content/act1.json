@@ -354,8 +354,9 @@
                   "star": "wudu"
                 },
                 {
+                  "cinematic": "ustaz_calm",
                   "say": [
-                    "PLACEHOLDER: MashaAllah, well done!"
+                    "PLACEHOLDER: MashaAllah, Adam! Now you're ready to pray."
                   ]
                 }
               ]
@@ -386,6 +387,42 @@
             {
               "say": [
                 "Assalamualaikum, Adam! Welcome to the masjid."
+              ],
+              "who": "imam"
+            }
+          ]
+        },
+        {
+          "id": "rug",
+          "x": 2,
+          "y": 2,
+          "w": 10,
+          "h": 3,
+          "if": "!star:wudu",
+          "script": [
+            {
+              "shake": 250
+            },
+            {
+              "cinematic": "ustaz_scold",
+              "who": "imam",
+              "fx": "shake",
+              "say": [
+                "ADAM! Wait wait wait!",
+                "PLACEHOLDER: You haven't taken your wudu yet! We keep the prayer area clean."
+              ]
+            },
+            {
+              "move": "player",
+              "to": [
+                6,
+                6
+              ],
+              "speed": 120
+            },
+            {
+              "say": [
+                "PLACEHOLDER: Come, I'll show you how. Talk to me."
               ],
               "who": "imam"
             }
@@ -464,6 +501,22 @@
       ],
       "source": "PLACEHOLDER: source for the quiz",
       "success": "PLACEHOLDER: Great job!"
+    }
+  },
+  "cinematics": {
+    "ustaz_scold": {
+      "src": "assets/cine/ustaz_scold.png",
+      "frames": 4,
+      "fps": 7,
+      "w": 96,
+      "h": 64
+    },
+    "ustaz_calm": {
+      "src": "assets/cine/ustaz_calm.png",
+      "frames": 4,
+      "fps": 4,
+      "w": 96,
+      "h": 64
     }
   }
 }

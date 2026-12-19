@@ -92,3 +92,11 @@ ol.done { margin: 0 0 12px; padding-left: 24px; color: var(--good); }
 .banner.on { opacity: 1; }
 .banner-title { font-size: clamp(28px, 6vw, 56px); font-weight: bold; color: var(--accent); text-shadow: 4px 4px 0 #000; letter-spacing: 2px; }
 .banner-sub { margin-top: 10px; font-size: clamp(14px, 2.4vw, 22px); text-shadow: 2px 2px 0 #000; }
+
+.cine { position: fixed; inset: 0; z-index: 9; background: #000; display: flex; align-items: flex-start; justify-content: center; padding-top: 4vh; opacity: 0; transition: opacity 0.3s; }
+.cine.on { opacity: 1; }
+.cine-frame { image-rendering: pixelated; background-repeat: no-repeat; border: 4px solid var(--line); box-shadow: 0 0 0 4px #000; }
+.cine.fx-shake .cine-frame { animation: cine-shake 0.25s infinite; }
+.cine.fx-flash.on { animation: cine-flash 0.4s 1; }
+@keyframes cine-shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-4px, 2px); } 50% { transform: translate(3px, -2px); } 75% { transform: translate(-2px, -3px); } }
+@keyframes cine-flash { 0% { background: #fff; } 100% { background: #000; } }

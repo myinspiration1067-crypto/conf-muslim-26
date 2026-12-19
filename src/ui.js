@@ -176,3 +176,26 @@ document.body.append(curtain);
 export function fade(dir) {
   return new Promise((resolve) => { curtain.classList.toggle('on', dir === 'out'); setTimeout(resolve, 420); });
 }
+
+// Cinematic: full-screen animated pixel panel (a horizontal strip of frames), dialogue on top.
+// def = { src, frames, fps, w, h }   fx = "shake" | "flash"
+export async function cinematic(def, name, lines, fx) {
+  if (!def) return say(name, lines);
+  const wrap = document.createElement('div'); wrap.className = 'cine' + (fx ? ` fx-${fx}` : '');
+  const pane = document.createElement('div'); pane.className = 'cine-frame';
+  wrap.append(pane); document.body.append(wrap);
+  const fit = () => {
+    const scale = Math.max(1, Math.floor(Math.min(innerWidth / def.w, (innerHeight * 0.72) / def.h)));
+    Object.assign(pane.style, { width: `${def.w * scale}px`, height: `${def.h * scale}px`, backgroundImage: `url(${def.src})`, backgroundSize: `${def.w * def.frames * scale}px ${def.h * scale}px` });
+    return scale;
+  };
+  let scale = fit(), f = 0;
+  const tick = setInterval(() => { f = (f + 1) % def.frames; pane.style.backgroundPosition = `-${f * def.w * scale}px 0`; }, 1000 / (def.fps || 6));
+  const onResize = () => { scale = fit(); }; addEventListener('resize', onResize);
+  requestAnimationFrame(() => wrap.classList.add('on'));
+  await new Promise((r) => setTimeout(r, 350));
+  await say(name, lines);
+  wrap.classList.remove('on');
+  await new Promise((r) => setTimeout(r, 300));
+  clearInterval(tick); removeEventListener('resize', onResize); wrap.remove();
+}
