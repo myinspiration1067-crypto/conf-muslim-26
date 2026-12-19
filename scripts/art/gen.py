@@ -177,6 +177,79 @@ def house(S, w=6, h=4):
                 im.putpixel((x, y), (S["water"][2] if (x - wx) not in (4, 5) else S["wood"]) + (255,))
     return im
 
+
+# ---------- interiors + masjid ----------
+def floor(S, seed=11):
+    im = Image.new("RGBA", (T, T), S["wall"][1] + (255,))
+    for y in range(T):
+        for x in range(T):
+            if y % 4 == 3: im.putpixel((x, y), S["wood"] + (255,))
+            elif (x + (y // 4) * 5) % 9 == 0: im.putpixel((x, y), S["wall"][0] + (255,))
+    return im
+
+def wall(S):
+    im = Image.new("RGBA", (T, T), S["wall"][0] + (255,))
+    for y in range(T):
+        for x in range(T):
+            if y >= 12: im.putpixel((x, y), S["wood"] + (255,))
+            elif y == 11 and S["outline"]: im.putpixel((x, y), S["outline"] + (255,))
+            elif (x % 8 == 0) and y < 11: im.putpixel((x, y), S["wall"][1] + (255,))
+    return im
+
+def carpet(S):
+    g, g2, gold = (46, 120, 86), (34, 96, 68), (226, 190, 92)
+    im = Image.new("RGBA", (T, T), g + (255,))
+    for y in range(T):
+        for x in range(T):
+            if x in (0, T - 1): im.putpixel((x, y), gold + (255,))
+            elif 3 <= x <= 12 and 2 <= y <= 13:
+                # little arch (prayer niche) on every rug
+                cx, top = 7.5, 6
+                inside = (y >= top and 4 <= x <= 11) or ((x - cx) ** 2 + (y - top) ** 2 <= 12 and y < top)
+                if inside: im.putpixel((x, y), g2 + (255,))
+    return im
+
+def mihrab(S):
+    im = wall(S); gold = (226, 190, 92)
+    for y in range(2, 12):
+        for x in range(4, 12):
+            cx, top = 7.5, 5
+            if (y >= top) or ((x - cx) ** 2 + (y - top) ** 2 <= 12):
+                im.putpixel((x, y), ((46, 120, 86) if 5 <= x <= 10 and y >= 4 else gold) + (255,))
+    return im
+
+def masjid(S, w=6, h=4):
+    W, H = w * T, h * T; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); o = S["outline"]
+    white, white2, green, green2, gold = (246, 244, 236), (214, 210, 198), (46, 150, 110), (32, 118, 86), (236, 196, 84)
+    body_top = H // 2 - 2
+    for y in range(body_top, H):  # body
+        for x in range(4, W - 4):
+            col = white if (x // 6) % 2 == 0 else white2
+            if o and (x in (4, W - 5) or y in (body_top, H - 1)): col = o
+            im.putpixel((x, y), col + (255,))
+    cx, r = W // 2, 18  # dome
+    for y in range(body_top - r, body_top + 1):
+        for x in range(cx - r, cx + r + 1):
+            d = ((x - cx) ** 2 + (y - body_top) ** 2) ** 0.5
+            if d <= r - 1: im.putpixel((x, y), (green if x < cx + 4 else green2) + (255,))
+            elif d <= r and o: im.putpixel((x, y), o + (255,))
+    for y in range(body_top - r - 6, body_top - r):  # finial
+        im.putpixel((cx, y), gold + (255,))
+    for x, y in ((cx - 2, body_top - r - 8), (cx - 1, body_top - r - 9), (cx + 1, body_top - r - 9), (cx + 2, body_top - r - 8), (cx, body_top - r - 9)):
+        im.putpixel((x, y), gold + (255,))
+    for mx in (6, W - 10):  # minarets
+        for y in range(6, body_top):
+            for x in range(mx, mx + 4): im.putpixel((x, y), (white if x < mx + 3 else white2) + (255,))
+        for x in range(mx - 1, mx + 5): im.putpixel((x, 5), green + (255,)); im.putpixel((x, 4), green2 + (255,))
+    for ax in (16, W // 2 - 6, W - 28):  # arches; the middle one is the door
+        aw = 12
+        for y in range(body_top + 10, H - 1):
+            for x in range(ax, ax + aw):
+                cxa, top = ax + aw / 2 - 0.5, body_top + 16
+                if y >= top or ((x - cxa) ** 2 + (y - top) ** 2 <= (aw / 2) ** 2):
+                    im.putpixel((x, y), ((110, 72, 44) if ax == W // 2 - 6 else (120, 190, 220)) + (255,))
+    return im
+
 # ---------- preview ----------
 def scene(S, cols=18, rows=11):
     im = Image.new("RGBA", (cols * T, rows * T))
@@ -208,7 +281,7 @@ def preview(out="_art/preview.png", scale=3):
 def build(k, out="public/assets"):
     S = STYLES[k]; os.makedirs(out, exist_ok=True)
     assets = {"player": sprite(boy(), S), "elder": sprite(elder(), S), "girl": sprite(girl(), S), "man": sprite(man(), S, {"b": S["robe2"], "B": S["wood"]}),
-              "grass": grass(S), "path": path(S), "tree": tree(S), "water": water(S), "flower": flower(S), "house": house(S)}
+              "grass": grass(S), "path": path(S), "floor": floor(S), "wall": wall(S), "carpet": carpet(S), "mihrab": mihrab(S), "masjid": masjid(S), "tree": tree(S), "water": water(S), "flower": flower(S), "house": house(S)}
     for name, im in assets.items(): im.save(f"{out}/{name}.png")
     print("built", k, list(assets))
 

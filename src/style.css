@@ -82,3 +82,13 @@ ol.done { margin: 0 0 12px; padding-left: 24px; color: var(--good); }
   25% { transform: translateX(-6px); }
   75% { transform: translateX(6px); }
 }
+
+.curtain { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 0.4s; z-index: 20; }
+.curtain.on { opacity: 1; }
+.banner {
+  position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 0.5s; pointer-events: none; text-align: center; padding: 20px;
+}
+.banner.on { opacity: 1; }
+.banner-title { font-size: clamp(28px, 6vw, 56px); font-weight: bold; color: var(--accent); text-shadow: 4px 4px 0 #000; letter-spacing: 2px; }
+.banner-sub { margin-top: 10px; font-size: clamp(14px, 2.4vw, 22px); text-shadow: 2px 2px 0 #000; }

@@ -158,3 +158,21 @@ export function askElder(name) {
     setTimeout(() => input.focus(), 50);
   });
 }
+
+// Big title card, e.g. chapter names. Fades in, holds, fades out.
+export function banner(title, sub = '') {
+  return new Promise((resolve) => {
+    const el = document.createElement('div'); el.className = 'banner';
+    el.innerHTML = `<div class="banner-title">${esc(title)}</div>${sub ? `<div class="banner-sub">${esc(sub)}</div>` : ''}`;
+    document.body.append(el);
+    requestAnimationFrame(() => el.classList.add('on'));
+    setTimeout(() => { el.classList.remove('on'); setTimeout(() => { el.remove(); resolve(); }, 500); }, 2200);
+  });
+}
+
+// Full-screen fade to/from black.
+const curtain = Object.assign(document.createElement('div'), { className: 'curtain' });
+document.body.append(curtain);
+export function fade(dir) {
+  return new Promise((resolve) => { curtain.classList.toggle('on', dir === 'out'); setTimeout(resolve, 420); });
+}

@@ -1,78 +1,401 @@
 {
-  "_howto": "CONTENT TEAM: edit only the text in this file. Keep the shape. Every minigame needs a 'source' (Quran ayah, hadith ref, or book) so the elder NPC can cite it. Placeholder text is marked PLACEHOLDER.",
-  "title": "PLACEHOLDER: Game title",
-  "act": "Act 1: PLACEHOLDER act name",
+  "_howto": "Engine data. Maps use the tile legend in src/main.js. Scripts use the steps listed at the top of src/script.js. Claude edits this from the content team's ideas.",
+  "title": "PLACEHOLDER Game Title",
   "player": {
     "name": "Adam"
   },
-  "intro": [
-    "PLACEHOLDER: opening line 1. Who is the boy, where is he?",
-    "PLACEHOLDER: opening line 2. What does he want today?",
-    "Use the arrow keys or WASD to walk. Press SPACE near someone to talk."
-  ],
-  "npcs": [
-    {
-      "id": "elder",
-      "name": "Tok Wan",
-      "x": 14,
-      "y": 6,
-      "color": "#e8d5a3",
-      "role": "elder",
-      "lines": [
-        "PLACEHOLDER: Assalamualaikum, Adam!",
-        "PLACEHOLDER: Help the people of the village and come back to me.",
-        "You can ask me anything about what you've learned today."
+  "totalStars": 3,
+  "start": {
+    "map": "village",
+    "at": [
+      15,
+      10
+    ],
+    "script": [
+      {
+        "fade": "in"
+      },
+      {
+        "banner": "Act 1",
+        "sub": "PLACEHOLDER act name"
+      },
+      {
+        "say": [
+          "PLACEHOLDER: It's a bright morning in the kampung.",
+          "PLACEHOLDER: Adam is looking for something to do..."
+        ],
+        "who": "player"
+      },
+      {
+        "emote": "elder",
+        "icon": "!"
+      },
+      {
+        "move": "elder",
+        "to": [
+          15,
+          9
+        ],
+        "speed": 200
+      },
+      {
+        "say": [
+          "Adam! Assalamualaikum!",
+          "PLACEHOLDER: The village needs your help today. Go and help Pak Imam at the masjid, Kak Aisyah by her house, and Uncle Musa.",
+          "Come back to me when you're done."
+        ],
+        "who": "elder"
+      },
+      {
+        "camera": [
+          6,
+          3
+        ]
+      },
+      {
+        "wait": 400
+      },
+      {
+        "say": [
+          "(That's the masjid, up the road.)"
+        ],
+        "who": "player"
+      },
+      {
+        "camera": "player"
+      },
+      {
+        "move": "elder",
+        "to": [
+          14,
+          6
+        ],
+        "speed": 200
+      },
+      {
+        "say": [
+          "Walk with the arrow keys or WASD. Press SPACE near someone to talk."
+        ],
+        "who": "Tip"
+      }
+    ]
+  },
+  "maps": {
+    "village": {
+      "name": "Kampung",
+      "layout": [
+        "##############################",
+        "#..............=.............#",
+        "#..............=.............#",
+        "#............#.=....~~~~~~~..#",
+        "#..........f...=....~~~~~~~..#",
+        "#....==........=....~~~~~~~..#",
+        "#.#..==........=.............#",
+        "#....==........=.............#",
+        "#============================#",
+        "#..............=.............#",
+        "#..............=...........#.#",
+        "#.f........#...=.............#",
+        "#..f...........=.............#",
+        "#...........f..=.............#",
+        "#..............=..........f..#",
+        "#..............=.#.........f.#",
+        "#..............=..f..........#",
+        "#..............=.........#...#",
+        "#..............=.............#",
+        "##############################"
       ],
-      "sprite": "elder"
+      "buildings": [
+        {
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "h": 4,
+          "art": "masjid",
+          "door": {
+            "x": 5,
+            "y": 5,
+            "w": 2,
+            "to": "masjid",
+            "at": [
+              6,
+              8
+            ]
+          }
+        },
+        {
+          "x": 19,
+          "y": 9,
+          "w": 6,
+          "h": 4,
+          "art": "house"
+        },
+        {
+          "x": 5,
+          "y": 15,
+          "w": 6,
+          "h": 4,
+          "art": "house"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "elder",
+          "name": "Tok Wan",
+          "sprite": "elder",
+          "x": 14,
+          "y": 6,
+          "mark": "allStars",
+          "talk": [
+            {
+              "if": "allStars",
+              "then": [
+                {
+                  "say": [
+                    "MashaAllah, Adam! You helped everyone today."
+                  ]
+                },
+                {
+                  "emote": "elder",
+                  "icon": "♥"
+                },
+                {
+                  "fade": "out"
+                },
+                {
+                  "banner": "End of Act 1",
+                  "sub": "PLACEHOLDER: to be continued..."
+                },
+                {
+                  "fade": "in"
+                },
+                {
+                  "say": [
+                    "You can still ask me anything you learned today."
+                  ]
+                },
+                {
+                  "ask": true
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "Have you helped everyone yet? Pak Imam is in the masjid.",
+                    "You can ask me about anything you've learned so far."
+                  ]
+                },
+                {
+                  "ask": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aisyah",
+          "name": "Kak Aisyah",
+          "sprite": "girl",
+          "x": 22,
+          "y": 13,
+          "mark": "!star:letters",
+          "talk": [
+            {
+              "if": "star:letters",
+              "then": [
+                {
+                  "say": [
+                    "Shukran again, Adam!"
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "PLACEHOLDER: I'm teaching my little brother his Arabic letters. Can you help me match them?"
+                  ]
+                },
+                {
+                  "minigame": "letters"
+                },
+                {
+                  "star": "letters"
+                },
+                {
+                  "emote": "aisyah",
+                  "icon": "♥"
+                },
+                {
+                  "say": [
+                    "PLACEHOLDER: Shukran, Adam!"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "musa",
+          "name": "Uncle Musa",
+          "sprite": "man",
+          "x": 8,
+          "y": 14,
+          "mark": "!star:quiz",
+          "talk": [
+            {
+              "if": "star:quiz",
+              "then": [
+                {
+                  "say": [
+                    "You know so much already!"
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "PLACEHOLDER: Let's see what you know. Answer my questions!"
+                  ]
+                },
+                {
+                  "minigame": "quiz"
+                },
+                {
+                  "star": "quiz"
+                },
+                {
+                  "say": [
+                    "PLACEHOLDER: Excellent!"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "pond",
+          "x": 19,
+          "y": 2,
+          "w": 9,
+          "h": 1,
+          "script": [
+            {
+              "emote": "player",
+              "icon": "?"
+            },
+            {
+              "say": [
+                "PLACEHOLDER: The fish are swimming in the pond. SubhanAllah."
+              ],
+              "who": "player"
+            }
+          ]
+        }
+      ]
     },
-    {
-      "id": "npc1",
-      "name": "PLACEHOLDER Pak Imam",
-      "x": 6,
-      "y": 5,
-      "color": "#7fb3d5",
-      "lines": [
-        "PLACEHOLDER: The prayer is soon. Can you show me the steps of wudu in the right order?"
+    "masjid": {
+      "name": "Masjid",
+      "layout": [
+        "WWWWWWMMWWWWWW",
+        "W,,,,,,,,,,,,W",
+        "W,cccccccccc,W",
+        "W,cccccccccc,W",
+        "W,cccccccccc,W",
+        "W,,,,,,,,,,,,W",
+        "W,,,,,,,,,,,,W",
+        "W,,,,,,,,,,,,W",
+        "W,,,,,,,,,,,,W",
+        "WWWWWW,,WWWWWW"
       ],
-      "minigame": "order1",
-      "after": [
-        "PLACEHOLDER: MashaAllah, well done!"
+      "background": "#1a1410",
+      "exits": [
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 1,
+          "to": "village",
+          "at": [
+            5,
+            6
+          ]
+        }
       ],
-      "sprite": "man"
-    },
-    {
-      "id": "npc2",
-      "name": "PLACEHOLDER Kak Aisyah",
-      "x": 22,
-      "y": 13,
-      "color": "#f1948a",
-      "lines": [
-        "PLACEHOLDER: I'm teaching my little brother his Arabic letters. Can you match them?"
+      "npcs": [
+        {
+          "id": "imam",
+          "name": "Pak Imam",
+          "sprite": "man",
+          "x": 7,
+          "y": 1,
+          "mark": "!star:wudu",
+          "talk": [
+            {
+              "if": "star:wudu",
+              "then": [
+                {
+                  "say": [
+                    "MashaAllah, thank you Adam."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "PLACEHOLDER: The prayer is soon. Can you show me the steps of wudu in the right order?"
+                  ]
+                },
+                {
+                  "minigame": "wudu"
+                },
+                {
+                  "star": "wudu"
+                },
+                {
+                  "say": [
+                    "PLACEHOLDER: MashaAllah, well done!"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       ],
-      "minigame": "match1",
-      "after": [
-        "PLACEHOLDER: Shukran, Adam!"
-      ],
-      "sprite": "girl"
-    },
-    {
-      "id": "npc3",
-      "name": "PLACEHOLDER Uncle Musa",
-      "x": 8,
-      "y": 14,
-      "color": "#82e0aa",
-      "lines": [
-        "PLACEHOLDER: Let's see what you know. Answer my questions!"
-      ],
-      "minigame": "quiz1",
-      "after": [
-        "PLACEHOLDER: You know so much already!"
-      ],
-      "sprite": "man"
+      "events": [
+        {
+          "id": "enter",
+          "x": 1,
+          "y": 6,
+          "w": 12,
+          "h": 1,
+          "script": [
+            {
+              "emote": "imam",
+              "icon": "!"
+            },
+            {
+              "move": "imam",
+              "to": [
+                7,
+                4
+              ],
+              "speed": 180
+            },
+            {
+              "say": [
+                "Assalamualaikum, Adam! Welcome to the masjid."
+              ],
+              "who": "imam"
+            }
+          ]
+        }
+      ]
     }
-  ],
+  },
   "minigames": {
-    "order1": {
+    "wudu": {
       "type": "order",
       "title": "PLACEHOLDER: Steps of wudu",
       "prompt": "Tap the steps in the right order.",
@@ -89,7 +412,7 @@
       "source": "PLACEHOLDER: Surah Al-Ma'idah 5:6",
       "success": "PLACEHOLDER: That's the order of wudu!"
     },
-    "match1": {
+    "letters": {
       "type": "match",
       "title": "PLACEHOLDER: Arabic letters",
       "prompt": "Match each letter to its name.",
@@ -114,7 +437,7 @@
       "source": "PLACEHOLDER: Iqra book 1",
       "success": "PLACEHOLDER: You know your first letters!"
     },
-    "quiz1": {
+    "quiz": {
       "type": "quiz",
       "title": "PLACEHOLDER: Quiz",
       "questions": [
@@ -142,9 +465,5 @@
       "source": "PLACEHOLDER: source for the quiz",
       "success": "PLACEHOLDER: Great job!"
     }
-  },
-  "ending": [
-    "PLACEHOLDER: Tok Wan smiles. 'You helped everyone today, Adam.'",
-    "PLACEHOLDER: To be continued in Act 2..."
-  ]
+  }
 }
