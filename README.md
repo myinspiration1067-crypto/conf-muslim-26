@@ -19,7 +19,21 @@ Submit on the Developer Hub (`build.theconfidentmuslim.app/submit`). Share the r
 | techStack | 2–300 chars, what we actually used |
 | demoUrl | optional, `https://`, test it on a phone |
 
-Round 1 judges read the description and tech stack and watch the video; they don't read all the code. Top 5 pitch live (4 min + 2 min Q&A), so have slides ready during Round 1.
+## How we're scored (organiser IG post, 18 Dec)
+
+Round 1 (15:30–16:30): five judges score every submission 1–10 on each of:
+
+1. **Working build**
+2. **Technical quality**
+3. **Problem & track fit**
+4. **Originality**
+5. **Submission clarity**
+
+They look at the demo video, public repo, live link, description and the sponsor tools used (so name Kiro / Nebius in techStack if we use them). "A working core beats visual polish."
+
+Round 2 (from 16:35, JC3): **top 10** pitch live, 3 min pitch + demo, 2 min Q&A. Winners at 17:45.
+
+Prizes: RM 500 / 300 / 200. Mobbin Pro 1 year for top 3. Nebius Token Factory credits $1,000 (1st), $500 (2nd).
 
 ## Demo video (2–3 min)
 
@@ -38,11 +52,16 @@ Model calls go through server code only. Nebius Token Factory is OpenAI-compatib
 base URL `https://api.tokenfactory.nebius.com/v1/`, key in `NEBIUS_API_KEY`.
 Save two or three real responses to replay if the network or rate limit fails on stage.
 
-## Schedule
+## Schedule (IG venue post)
 
-| Time | |
-|---|---|
-| 10:30–15:30 | Build sprint |
-| **15:30** | **Submission cutoff** |
-| 15:30–16:30 | Round 1 judging, 5 finalists announced |
-| 16:40– | Finalist pitches |
+| Time | Where | |
+|---|---|---|
+| until 15:30 | LT 7 & LT 8 | Build sprint, mentors here |
+| 12:30–14:00 | Fresco | Lunch, teams in turns |
+| ~13:10 | Prayer room | Zuhr |
+| **15:30** | | **Submissions lock** |
+| 15:30–16:15 | Sponsor booths | |
+| 16:15 | JC3 | HackDev talk |
+| 16:25 | Prayer room | Asr |
+| 16:35 | JC3 | Top 10 pitches |
+| 17:45 | JC3 | Winners |
