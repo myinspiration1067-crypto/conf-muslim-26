@@ -1,3 +1,4 @@
+import { voice, sfx } from './audio.js';
 // DOM overlays: dialogue, minigames, ask-the-elder. Each returns a Promise that resolves when closed.
 const overlay = document.getElementById('overlay');
 
@@ -22,7 +23,7 @@ export function say(name, lines) {
     const show = () => {
       full = lines[i]; let n = 0; text.textContent = '';
       clearInterval(timer);
-      timer = setInterval(() => { n += 1; text.textContent = full.slice(0, n); if (n >= full.length) clearInterval(timer); }, 22);
+      timer = setInterval(() => { n += 1; text.textContent = full.slice(0, n); voice(name, full[n - 1] || ''); if (n >= full.length) clearInterval(timer); }, 22);
     };
     const next = (e) => {
       if (e.type === 'keydown' && ![' ', 'Enter', 'e', 'E'].includes(e.key)) return;
@@ -83,10 +84,10 @@ function match(g) {
         if (side === 'left') { box.querySelectorAll('.left .btn').forEach((x) => x.classList.remove('primary')); picked = b; b.classList.add('primary'); return; }
         if (!picked) { status.textContent = 'Pick one on the left first.'; return; }
         if (picked.dataset.key === String(key)) {
-          for (const x of [picked, b]) { x.classList.remove('primary'); x.classList.add('good'); x.disabled = true; }
+          for (const x of [picked, b]) { x.classList.remove('primary'); x.classList.add('good'); x.disabled = true; } sfx('good');
           picked = null; matched += 1; status.textContent = '';
           if (matched === g.pairs.length) finish(box, g, resolve);
-        } else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); status.textContent = 'Try another one.'; }
+        } else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); sfx('bad'); status.textContent = 'Try another one.'; }
       };
       return b;
     };
@@ -108,11 +109,11 @@ function quiz(g) {
         const b = document.createElement('button'); b.className = 'btn'; b.textContent = c;
         b.onclick = () => {
           if (ci === q.answer) {
-            b.classList.add('good'); grid.querySelectorAll('.btn').forEach((x) => (x.disabled = true));
+            b.classList.add('good'); sfx('good'); grid.querySelectorAll('.btn').forEach((x) => (x.disabled = true));
             status.textContent = q.explain || 'Correct!';
             setTimeout(() => { qi += 1; if (qi >= g.questions.length) g._at = 0; qi < g.questions.length ? ask() : finish(box, g, resolve); }, 1400);
           } else {
-            b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); status.textContent = g.wrong || 'Not quite, try again.';
+            b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); sfx('bad'); status.textContent = g.wrong || 'Not quite, try again.';
             // leaveOnWrong: send the player back out to find the answer; next time the quiz resumes at this question
             if (g.leaveOnWrong) { g._at = qi; grid.querySelectorAll('.btn').forEach((x) => (x.disabled = true)); setTimeout(() => { close(); resolve(false); }, 1800); }
           }
@@ -253,7 +254,7 @@ function catchWords(g) {
         w.y += w.v * dt;
         if (w.y > GROUND + 10) { w.gone = true; continue; }
         if (w.y > GROUND - CH - 4) for (const p of [me, cpu]) {
-          if (!w.gone && Math.abs(p.x - w.x) < w.w / 2 + CW / 2 - 6) { w.gone = true; p.score += w.good ? 1 : -1; w.by = p; }
+          if (!w.gone && Math.abs(p.x - w.x) < w.w / 2 + CW / 2 - 4) { w.gone = true; p.score += w.good ? 1 : -1; w.by = p; if (p === me) sfx(w.good ? 'good' : 'bad'); }
         }
       }
       words = words.filter((w) => !w.gone || (w.by && (w.fx = (w.fx || 0) + dt) < 0.5));
@@ -275,8 +276,8 @@ function catchWords(g) {
     };
     const end = () => {
       done = true; window.removeEventListener('keydown', kd, true); window.removeEventListener('keyup', ku, true);
-      const win = me.score > cpu.score;
-      status.innerHTML = `<strong>${esc(me.name)} ${me.score} : ${cpu.score} ${esc(cpu.name)}</strong>`;
+      const win = me.score > cpu.score; g._rec = g._rec || [0, 0]; g._rec[win ? 0 : 1] += 1; sfx(win ? 'win' : 'bad');
+      status.innerHTML = `<strong>${esc(me.name)} ${me.score} : ${cpu.score} ${esc(cpu.name)}</strong> · ${win ? 'You win!' : `${esc(cpu.name)} wins!`} · Record ${g._rec[0]}–${g._rec[1]}`;
       const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = 'Continue';
       b.onclick = () => { close(); resolve(win); }; status.after(b); b.focus();
     };

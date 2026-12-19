@@ -104,3 +104,17 @@ ol.done { margin: 0 0 12px; padding-left: 24px; color: var(--good); }
 canvas.catch { width: 100%; max-width: 720px; image-rendering: pixelated; border: 3px solid var(--line); display: block; margin: 8px auto; }
 .catch-pad { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .catch-pad .btn { min-width: 64px; }
+
+#hud-right { display: flex; gap: 8px; align-items: center; }
+#hud-right button { background: rgba(0,0,0,.45); color: #fff; border: 2px solid rgba(255,255,255,.5); font: inherit; padding: 0 8px; cursor: pointer; }
+#hud-right button.off { opacity: .45; text-decoration: line-through; }
+#hud-obj { position: fixed; top: 34px; left: 10px; z-index: 5; color: #fff7d6; font: bold 13px 'Courier New', monospace; text-shadow: 0 2px 0 #000, 0 0 4px #000; pointer-events: none; max-width: 70vw; }
+#menu { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #2b4a3a, #0b0c10 70%); }
+#menu[hidden] { display: none; }
+.menu-box { display: flex; flex-direction: column; gap: 10px; min-width: min(420px, 90vw); text-align: center; color: #fff; font-family: 'Courier New', monospace; }
+.menu-box h1 { font-size: 40px; margin: 0; color: #f4d35e; text-shadow: 0 4px 0 #000; letter-spacing: 1px; }
+.menu-box h2 { margin: 0 0 6px; color: #f4d35e; }
+.menu-sub { margin: 0 0 14px; opacity: .85; }
+.menu-foot { margin-top: 12px; font-size: 12px; opacity: .7; }
+.menu-box .btn { text-align: left; }
+.menu-box .btn.locked { opacity: .45; }

@@ -8,6 +8,8 @@
 //   { "goto": "mapId", "at": [x, y] }    change map (fades automatically)
 //   { "move": "npcId" | "player", "to": [x, y], "speed": 220 }   walk (ms per tile), x first then y
 //   { "minigame": "id", "then": [...], "else": [...] }   branch on pass / fail (quiz with leaveOnWrong fails on a wrong answer)
+//   { "sfx": "item" | "clue" | "alert" | "good" | "bad" | "win" | "door" }
+//   conditions: "flag", "!flag", "star:id", "allStars", "a&b", "a|b"
 //   { "face": "npcId", "dir": "left" | "right" }
 //   { "emote": "npcId" | "player", "icon": "!" }   pop-up bubble over a head
 //   { "camera": [x, y] } / { "camera": "player" }   pan the camera
@@ -20,11 +22,14 @@
 //   { "cinematic": "id", "say": [...], "who": "npcId", "fx": "shake" | "flash" }   full-screen animated pixel panel with dialogue
 //   { "face": "npcId", "dir": "up" | "down" | "left" | "right" }
 import { say, minigame, askElder, banner, fade, cinematic } from './ui.js';
+import { sfx } from './audio.js';
 
 export const state = { flags: new Set(), stars: new Set(), npcPos: {}, hidden: new Set(), busy: false };
 let queue = Promise.resolve();
 
 export function has(flag, total) {
+  if (flag.includes('|')) return flag.split('|').some((f) => has(f, total));
+  if (flag.includes('&')) return flag.split('&').every((f) => has(f, total));
   if (flag === 'allStars') return state.stars.size >= total;
   if (flag.startsWith('star:')) return state.stars.has(flag.slice(5));
   if (flag.startsWith('!')) return !has(flag.slice(1), total);
@@ -61,6 +66,7 @@ async function step(S, st, ctx) {
     for (const s of (ok === false ? st.else : st.then) || []) await step(S, s, ctx);
     return;
   }
+  if (st.sfx) { sfx(st.sfx); return; }
   if (st.star) { state.stars.add(st.star); sc.hud(); return; }
   if (st.set) { state.flags.add(st.set); return; }
   if (st.unset) { state.flags.delete(st.unset); return; }
@@ -78,4 +84,15 @@ async function step(S, st, ctx) {
   if (st.ask) return askElder(nameOf(ctx.npc));
   if (st.shake) { sc.cameras.main.shake(st.shake, 0.006); return new Promise((r) => setTimeout(r, st.shake)); }
   console.warn('unknown step', st);
+}
+
+// ---------- saves (browser localStorage) ----------
+const KEY = (slot) => `cm26.save.${slot}`;
+export function snapshot(mapId, at) {
+  return { v: 1, act: 1, map: mapId, at, flags: [...state.flags], stars: [...state.stars], npcPos: state.npcPos, hidden: [...state.hidden], time: Date.now() };
+}
+export function writeSave(slot, snap) { localStorage.setItem(KEY(slot), JSON.stringify(snap)); }
+export function readSave(slot) { try { return JSON.parse(localStorage.getItem(KEY(slot))); } catch { return null; } }
+export function applySave(snap) {
+  state.flags = new Set(snap.flags); state.stars = new Set(snap.stars); state.npcPos = snap.npcPos || {}; state.hidden = new Set(snap.hidden || []); state.busy = false;
 }

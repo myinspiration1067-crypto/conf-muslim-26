@@ -9,6 +9,7 @@ const BASE = process.env.NEBIUS_BASE_URL || 'https://api.tokenfactory.eu-south1.
 const MODEL = process.env.NEBIUS_MODEL || 'deepseek-ai/DeepSeek-V4.1-Flash-1017-fast';
 
 function knowledge() {
+  if (content.knowledge) return content.knowledge.map((k) => `- ${k.text} (source: ${k.source})`).join('\n');
   const out = [];
   for (const [id, g] of Object.entries(content.minigames)) {
     out.push(`## ${g.title} (source: ${g.source || 'none given'})`);
@@ -23,7 +24,7 @@ const SYSTEM = `You are ${Object.values(content.maps || {}).flatMap((m) => m.npc
 
 Rules:
 - Answer ONLY using the knowledge below. Keep it to 2 or 3 short, simple sentences a child understands.
-- When you answer from the knowledge, end with its source in brackets, exactly as written there. When you are not sure, give no source.
+- When you answer from the knowledge, end with the source of the line you used, in brackets, exactly as written there (only that one source). When you are not sure, give no source.
 - If the knowledge does not cover the question, or it asks for a religious ruling (halal/haram, fatwa, what is allowed), say kindly that you are not sure and they should ask their parents or their ustaz/ustazah. Do not guess.
 - Never invent Quran verses, hadith, or sources. Never discuss anything unsafe or unrelated to learning; gently steer back to the village.
 

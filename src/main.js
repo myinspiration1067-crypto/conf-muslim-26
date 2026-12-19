@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import content from '../content/act1.json';
 import { isOpen } from './ui.js';
-import { state, run, has } from './script.js';
+import { state, run, has, snapshot, writeSave, readSave, applySave } from './script.js';
+import { sfx, toggleMute, isMuted } from './audio.js';
 import './style.css';
 
 const T = 32; // on-screen tile size (art is 16px, drawn at 2x)
@@ -19,13 +20,16 @@ const TILES = {
   M: { art: 'mihrab', solid: true },
   x: { art: 'fence', under: 'grass', solid: true, depth: true },
   w: { art: 'window', solid: true },
+  k: { art: 'paving' },
+  v: { art: 'veg', solid: true },
+  z: { art: 'sand' },
   ' ': { solid: true },
 };
 const ART = ['player', 'elder', 'girl', 'man', 'grass', 'path', 'tree', 'house', 'masjid', 'water', 'flower', 'floor', 'wall', 'carpet', 'mihrab'];
 // Everything a map names (buildings, props, NPC sprites) is loaded automatically: drop the PNG in public/assets and use its name.
 const maps = Object.values(content.maps);
 for (const m of maps) for (const o of [...(m.buildings || []), ...(m.props || [])]) if (o.art && !ART.includes(o.art)) ART.push(o.art);
-ART.push('fence', 'window');
+ART.push('fence', 'window', 'paving', 'veg', 'sand');
 const CHARS = [...new Set(['player', content.player.sprite || 'player', 'elder', 'girl', 'man', ...maps.flatMap((m) => (m.npcs || []).map((n) => n.sprite || 'man'))])];
 const SIZES = content.sprites || {};
 const sizeOf = (k) => SIZES[k] || { w: 16, h: 16 };
@@ -37,8 +41,9 @@ class World extends Phaser.Scene {
   init(data) {
     this.content = content;
     this.totalStars = totalStars;
-    this.mapId = data?.map || content.start.map;
-    this.spawn = data?.at || content.start.at;
+    const d = data?.map ? data : bootData;
+    this.mapId = d?.map || content.start.map;
+    this.spawn = d?.at || content.start.at;
     this.map = content.maps[this.mapId];
   }
 
@@ -129,6 +134,7 @@ class World extends Phaser.Scene {
     this.exitArmed = false;
     this.hud();
     this.game.events.emit('mapready');
+    this.autosave();
 
     if (m.onEnter) run(this, m.onEnter);
     if (!World.started) { World.started = true; if (content.start.script) run(this, content.start.script); }
@@ -145,13 +151,16 @@ class World extends Phaser.Scene {
   hud() {
     document.getElementById('hud-title').textContent = `${content.title} · ${this.map.name || ''}`;
     document.getElementById('hud-stars').textContent = `★ ${state.stars.size}/${totalStars}`;
+    const obj = (content.objectives || []).find((o) => !has(o.until, totalStars));
+    document.getElementById('hud-obj').textContent = obj ? `▸ ${obj.text}` : '';
   }
 
   // "!" over an NPC shows while their "mark" condition holds (e.g. "!star:wudu" = until that quest is done).
   refreshMarks() {
     for (const n of this.npcs || []) n.markText.setText(n.mark && n.sprite.visible && has(n.mark, totalStars) ? '!' : '');
   }
-  afterScript() { this.refreshMarks(); }
+  afterScript() { this.refreshMarks(); this.hud(); this.autosave(); }
+  autosave() { if (this.player) writeSave('auto', snapshot(this.mapId, this.tileOfPlayer())); }
 
   npcById(id) { return this.npcs.find((n) => n.id === id); }
   target(id) { return id === 'player' ? { sprite: this.player, isPlayer: true } : this.npcById(id); }
@@ -271,7 +280,8 @@ class World extends Phaser.Scene {
 
 // Input that must survive map changes lives outside the scene.
 const touch = { up: false, down: false, left: false, right: false };
-const scene = () => window.game.scene.getScene('world');
+const live = () => window.game instanceof Phaser.Game;
+const scene = () => (live() ? window.game.scene.getScene('world') : null);
 window.addEventListener('keydown', (e) => {
   if ((e.key === ' ' || e.key === 'e' || e.key === 'E' || e.key === 'Enter') && !e.repeat && !isOpen()) { e.preventDefault(); scene()?.interact(); }
 });
@@ -284,12 +294,75 @@ pad.querySelectorAll('button').forEach((b) => {
   b.addEventListener('pointerdown', set(true)); b.addEventListener('pointerup', set(false)); b.addEventListener('pointerleave', set(false));
 });
 
-window.game = new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: 'game',
-  backgroundColor: '#0b0c10',
-  pixelArt: true,
-  scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
-  physics: { default: 'arcade', arcade: { debug: false } },
-  scene: World,
+// ---------- boot: title menu, acts, save slots ----------
+let bootData = null;
+const menuEl = document.getElementById('menu');
+const slotLabel = (slot) => {
+  const sv = readSave(slot); if (!sv) return 'Empty';
+  const m = content.maps[sv.map]?.name || sv.map;
+  return `Act ${sv.act} · ${m} · ★ ${sv.stars.length}/${totalStars} · ${new Date(sv.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+};
+function startGame(snap) {
+  menuEl.hidden = true;
+  if (snap) { applySave(snap); World.started = true; bootData = { map: snap.map, at: snap.at }; } else { bootData = null; }
+  if (!live()) {
+    window.game = new Phaser.Game({
+      type: Phaser.AUTO, parent: 'game', backgroundColor: '#0b0c10', pixelArt: true,
+      scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
+      physics: { default: 'arcade', arcade: { debug: false } }, scene: World,
+    });
+  } else { scene()?.scene.restart(bootData); }
+}
+function menu(html, bind) { menuEl.innerHTML = `<div class="menu-box">${html}</div>`; menuEl.hidden = false; bind?.(menuEl); }
+const acts = [['Act 1', 'Guard Your Tongue', true], ['Act 2', 'Coming soon', false], ['Act 3', 'Coming soon', false]];
+function titleScreen() {
+  const auto = readSave('auto');
+  menu(`<h1>${content.title}</h1><p class="menu-sub">A kampung story about kind words</p>
+    ${auto ? '<button class="btn primary" data-a="continue">Continue</button>' : ''}
+    <button class="btn ${auto ? '' : 'primary'}" data-a="new">New Game</button>
+    <button class="btn" data-a="load">Load Game</button>
+    <button class="btn" data-a="sound">Sound: ${isMuted() ? 'Off' : 'On'}</button>
+    <p class="menu-foot">Arrow keys / WASD to walk · Space / E to talk · Esc for menu</p>`, (el) => {
+    el.querySelector('[data-a=continue]')?.addEventListener('click', () => startGame(readSave('auto')));
+    el.querySelector('[data-a=new]').onclick = actSelect;
+    el.querySelector('[data-a=load]').onclick = () => loadScreen(titleScreen);
+    el.querySelector('[data-a=sound]').onclick = () => { toggleMute(); titleScreen(); };
+  });
+}
+function actSelect() {
+  menu(`<h2>Choose an act</h2>${acts.map(([a, n, ok], i) => `<button class="btn act ${ok ? '' : 'locked'}" data-i="${i}" ${ok ? '' : 'disabled'}><b>${a}</b> ${n} ${ok ? '' : '🔒'}</button>`).join('')}
+    <button class="btn" data-a="back">Back</button>`, (el) => {
+    el.querySelector('[data-i="0"]').onclick = () => { for (const k of ['flags', 'stars', 'hidden']) state[k] = new Set(); state.npcPos = {}; World.started = false; startGame(null); };
+    el.querySelector('[data-a=back]').onclick = titleScreen;
+  });
+}
+function loadScreen(back) {
+  menu(`<h2>Load game</h2>${['auto', 1, 2, 3].map((sl) => `<button class="btn" data-s="${sl}" ${readSave(sl) ? '' : 'disabled'}><b>${sl === 'auto' ? 'Autosave' : `Slot ${sl}`}</b> ${slotLabel(sl)}</button>`).join('')}
+    <button class="btn" data-a="back">Back</button>`, (el) => {
+    el.querySelectorAll('[data-s]').forEach((b) => (b.onclick = () => startGame(readSave(b.dataset.s))));
+    el.querySelector('[data-a=back]').onclick = back;
+  });
+}
+function pauseMenu() {
+  if (!live() || isOpen() || state.busy) return;
+  const sc = scene(); sc.scene.pause();
+  const resume = () => { menuEl.hidden = true; sc.scene.resume(); };
+  menu(`<h2>Paused</h2><button class="btn primary" data-a="resume">Resume</button>
+    ${[1, 2, 3].map((sl) => `<button class="btn" data-save="${sl}"><b>Save to slot ${sl}</b> ${slotLabel(sl)}</button>`).join('')}
+    <button class="btn" data-a="load">Load game</button><button class="btn" data-a="sound">Sound: ${isMuted() ? 'Off' : 'On'}</button>
+    <button class="btn" data-a="title">Title screen</button>`, (el) => {
+    el.querySelector('[data-a=resume]').onclick = resume;
+    el.querySelectorAll('[data-save]').forEach((b) => (b.onclick = () => { writeSave(b.dataset.save, snapshot(sc.mapId, sc.tileOfPlayer())); sfx('item'); sc.scene.resume(); pauseMenu(); }));
+    el.querySelector('[data-a=load]').onclick = () => loadScreen(() => { sc.scene.resume(); pauseMenu(); });
+    el.querySelector('[data-a=sound]').onclick = () => { toggleMute(); sc.scene.resume(); pauseMenu(); };
+    el.querySelector('[data-a=title]').onclick = () => location.reload();
+  });
+}
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { if (!menuEl.hidden && live() && scene()?.scene.isPaused()) { menuEl.hidden = true; scene().scene.resume(); } else pauseMenu(); }
+  if ((e.key === 'm' || e.key === 'M') && !isOpen()) { toggleMute(); document.getElementById('hud-sound').classList.toggle('off', isMuted()); }
 });
+document.getElementById('hud-menu').onclick = pauseMenu;
+document.getElementById('hud-sound').onclick = () => { toggleMute(); document.getElementById('hud-sound').classList.toggle('off', isMuted()); };
+document.getElementById('hud-sound').classList.toggle('off', isMuted());
+titleScreen();

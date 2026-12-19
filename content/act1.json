@@ -1,11 +1,11 @@
 {
   "_howto": "Engine data. Maps use the tile legend in src/main.js. Scripts use the steps listed at the top of src/script.js. Claude edits this from the content team's ideas.",
-  "title": "PLACEHOLDER Game Title",
+  "title": "Kampung Stories",
   "player": {
     "name": "Danial",
     "sprite": "danial"
   },
-  "totalStars": 8,
+  "totalStars": 9,
   "start": {
     "map": "bilik",
     "at": [
@@ -18,7 +18,7 @@
       },
       {
         "banner": "Act 1",
-        "sub": "Jaga Lidah"
+        "sub": "Guard Your Tongue"
       },
       {
         "say": [
@@ -34,6 +34,9 @@
         "shake": 300
       },
       {
+        "sfx": "alert"
+      },
+      {
         "move": "mother",
         "to": [
           3,
@@ -43,14 +46,14 @@
       },
       {
         "say": [
-          "Danial! Dah pukul berapa ni? Subuh pun dah lama habis. Asyik tidur je!",
-          "Pergi hantar nasi lemak ni dekat gerai Uncle Sharvin. Jangan berlengah lagi!"
+          "Danial! Do you know what time it is? Subuh ended ages ago. Always sleeping!",
+          "Go and send this nasi lemak to Uncle Sharvin's stall. Don't dawdle!"
         ],
         "who": "mother"
       },
       {
         "say": [
-          "Okay, ibu! Saya pergi sekarang."
+          "Okay, Ibu! I'm going now."
         ],
         "who": "player"
       },
@@ -60,6 +63,12 @@
           6,
           3
         ]
+      },
+      {
+        "say": [
+          "Tip: walk with the arrow keys or WASD. Press Space or E to talk to people and check anything marked ▼."
+        ],
+        "who": ""
       }
     ]
   },
@@ -98,7 +107,7 @@
           "talk": [
             {
               "say": [
-                "(Alamak... dah terang. Terlajak tidur lepas Subuh lagi.)"
+                "(Oh no... it's so bright already. I overslept after Subuh again.)"
               ],
               "who": "player"
             }
@@ -111,11 +120,11 @@
           "art": "table",
           "talk": [
             {
-              "if": "nasi",
+              "if": "nasi|delivered",
               "then": [
                 {
                   "say": [
-                    "(Dah ambil nasi lemak.)"
+                    "(I already took the nasi lemak.)"
                   ],
                   "who": "player"
                 }
@@ -123,7 +132,7 @@
               "else": [
                 {
                   "say": [
-                    "(Nasi lemak untuk gerai Uncle Sharvin.)"
+                    "(Nasi lemak for Uncle Sharvin's stall.)"
                   ],
                   "who": "player"
                 },
@@ -131,8 +140,11 @@
                   "set": "nasi"
                 },
                 {
+                  "sfx": "item"
+                },
+                {
                   "say": [
-                    "(Dapat: Nasi lemak)"
+                    "(Got: Nasi lemak)"
                   ],
                   "who": "player"
                 }
@@ -156,21 +168,21 @@
           "sprite": "mother",
           "x": 6,
           "y": 3,
-          "mark": "!nasi",
+          "mark": "!nasi&!delivered",
           "talk": [
             {
-              "if": "nasi",
+              "if": "nasi|delivered",
               "then": [
                 {
                   "say": [
-                    "Apa tunggu lagi? Pergi cepat!"
+                    "What are you waiting for? Go, quickly!"
                   ]
                 }
               ],
               "else": [
                 {
                   "say": [
-                    "Nasi lemak atas meja tu. Ambil, lepas tu pergi!"
+                    "The nasi lemak is on the table. Take it and go!"
                   ]
                 }
               ]
@@ -185,12 +197,12 @@
           "y": 5,
           "w": 2,
           "h": 1,
-          "if": "!nasi",
+          "if": "!nasi&!delivered",
           "once": false,
           "script": [
             {
               "say": [
-                "Danial! Nasi lemak tu jangan lupa!"
+                "Danial! Don't forget the nasi lemak!"
               ],
               "who": "mother"
             },
@@ -241,7 +253,7 @@
           "sprite": "airil",
           "x": 7,
           "y": 2,
-          "mark": "allStars",
+          "mark": "star:hafiz&!boss",
           "talk": [
             {
               "if": "boss",
@@ -270,6 +282,9 @@
                           "shake": 250
                         },
                         {
+                          "sfx": "alert"
+                        },
+                        {
                           "cinematic": "ustaz_scold",
                           "fx": "shake",
                           "say": [
@@ -289,33 +304,121 @@
                           "set": "boss"
                         },
                         {
+                          "sfx": "win"
+                        },
+                        {
                           "cinematic": "ustaz_calm",
                           "say": [
                             "Alhamdulillah, you remembered!",
                             "Now do the hard part. Go and make things right with Hafiz."
                           ]
-                        },
-                        {
-                          "say": [
-                            "(Hafiz... aku kena jumpa dia.)"
-                          ],
-                          "who": "player"
-                        },
-                        {
-                          "fade": "out"
-                        },
-                        {
-                          "banner": "End of Act 1",
-                          "sub": "Danial sets out to find Hafiz and make things right."
-                        },
-                        {
-                          "fade": "in"
                         }
                       ],
                       "else": [
                         {
                           "say": [
                             "Aduh, that's not right! Go back and look for it."
+                          ]
+                        },
+                        {
+                          "if": "!star:surau",
+                          "then": [
+                            {
+                              "say": [
+                                "Start with the notice board outside the surau."
+                              ]
+                            }
+                          ],
+                          "else": [
+                            {
+                              "if": "!star:wakaf",
+                              "then": [
+                                {
+                                  "say": [
+                                    "Read the wooden sign at the wakaf, west of the masjid."
+                                  ]
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "if": "!star:pakmat",
+                                  "then": [
+                                    {
+                                      "say": [
+                                        "Talk to Pak Mat at his kedai on Jalan Ayam Pilah."
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "if": "!star:kedai",
+                                      "then": [
+                                        {
+                                          "say": [
+                                            "Read the board outside Kedai Pak Mat."
+                                          ]
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "if": "!star:kiah",
+                                          "then": [
+                                            {
+                                              "say": [
+                                                "Mak Cik Kiah at the warung has something to teach you."
+                                              ]
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "if": "!star:amir",
+                                              "then": [
+                                                {
+                                                  "say": [
+                                                    "Amir is fishing by the river past the field."
+                                                  ]
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "if": "!star:school",
+                                                  "then": [
+                                                    {
+                                                      "say": [
+                                                        "Read the notice at the school gate."
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "if": "!star:bike",
+                                                      "then": [
+                                                        {
+                                                          "say": [
+                                                            "Look at Hafiz's bicycle. Don't guess."
+                                                          ]
+                                                        }
+                                                      ],
+                                                      "else": [
+                                                        {
+                                                          "say": [
+                                                            "Talk to Hafiz at his house by the junction."
+                                                          ]
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
                           ]
                         }
                       ]
@@ -325,6 +428,107 @@
                     {
                       "say": [
                         "Eh, Danial! You haven't seen the whole kampung yet. Go and look around."
+                      ]
+                    },
+                    {
+                      "if": "!star:surau",
+                      "then": [
+                        {
+                          "say": [
+                            "Start with the notice board outside the surau."
+                          ]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "if": "!star:wakaf",
+                          "then": [
+                            {
+                              "say": [
+                                "Read the wooden sign at the wakaf, west of the masjid."
+                              ]
+                            }
+                          ],
+                          "else": [
+                            {
+                              "if": "!star:pakmat",
+                              "then": [
+                                {
+                                  "say": [
+                                    "Talk to Pak Mat at his kedai on Jalan Ayam Pilah."
+                                  ]
+                                }
+                              ],
+                              "else": [
+                                {
+                                  "if": "!star:kedai",
+                                  "then": [
+                                    {
+                                      "say": [
+                                        "Read the board outside Kedai Pak Mat."
+                                      ]
+                                    }
+                                  ],
+                                  "else": [
+                                    {
+                                      "if": "!star:kiah",
+                                      "then": [
+                                        {
+                                          "say": [
+                                            "Mak Cik Kiah at the warung has something to teach you."
+                                          ]
+                                        }
+                                      ],
+                                      "else": [
+                                        {
+                                          "if": "!star:amir",
+                                          "then": [
+                                            {
+                                              "say": [
+                                                "Amir is fishing by the river past the field."
+                                              ]
+                                            }
+                                          ],
+                                          "else": [
+                                            {
+                                              "if": "!star:school",
+                                              "then": [
+                                                {
+                                                  "say": [
+                                                    "Read the notice at the school gate."
+                                                  ]
+                                                }
+                                              ],
+                                              "else": [
+                                                {
+                                                  "if": "!star:bike",
+                                                  "then": [
+                                                    {
+                                                      "say": [
+                                                        "Look at Hafiz's bicycle. Don't guess."
+                                                      ]
+                                                    }
+                                                  ],
+                                                  "else": [
+                                                    {
+                                                      "say": [
+                                                        "Talk to Hafiz at his house by the junction."
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -360,11 +564,11 @@
           "x": 1,
           "y": 1,
           "art": "board",
-          "name": "Papan notis",
+          "name": "Notice board",
           "talk": [
             {
               "say": [
-                "(Jadual kuliah maghrib. Ustaz Airil: Jaga Lidah.)"
+                "(Maghrib class schedule. Ustaz Airil: Guard Your Tongue.)"
               ],
               "who": "player"
             }
@@ -373,7 +577,7 @@
       ]
     },
     "kebun": {
-      "name": "Wakaf",
+      "name": "Wakaf Garden",
       "edges": {
         "right": "masjid_luar",
         "down": "ara"
@@ -382,8 +586,8 @@
         "################",
         "#..f...........#",
         "#..............#",
-        "#.........f....#",
-        "#..............#",
+        "#.........vvvv.#",
+        "#.........vvvv.#",
         "#.......=......#",
         "#===============",
         "#.......=...f..#",
@@ -458,7 +662,7 @@
           "talk": [
             {
               "say": [
-                "(Too high to climb. Mak would kill me.)"
+                "(Too high to climb. Ibu would be furious.)"
               ],
               "who": "player"
             }
@@ -473,7 +677,7 @@
         },
         {
           "x": 11,
-          "y": 4,
+          "y": 5,
           "art": "chicken",
           "talk": [
             {
@@ -516,6 +720,19 @@
           "x": 6,
           "y": 4,
           "art": "fence"
+        },
+        {
+          "x": 14,
+          "y": 5,
+          "art": "sign",
+          "name": "Garden sign",
+          "talk": [
+            {
+              "say": [
+                "Community vegetable garden. Please don't pick the chillies!"
+              ]
+            }
+          ]
         }
       ],
       "npcs": [
@@ -527,14 +744,33 @@
           "y": 3,
           "talk": [
             {
-              "say": [
-                "Assalamualaikum, Adi. Sit, sit. If you have a question about what you've learnt today, ask Tok Wan."
+              "if": "asked",
+              "then": [
+                {
+                  "say": [
+                    "Back again, Danial? Ask me anything about what you've learnt today."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "Assalamualaikum, Danial! I'm Tok Wan. I've lived in this kampung for seventy years.",
+                    "Everyone is whispering about Hafiz today. Whispers can hurt more than sticks.",
+                    "If you're confused about anything you learn today, like ghibah, fitnah, namimah or keeping secrets, come and ask me.",
+                    "I'll answer from what the boards and the people of this kampung teach, and tell you where it comes from."
+                  ]
+                },
+                {
+                  "set": "asked"
+                }
               ]
             },
             {
               "ask": true
             }
-          ]
+          ],
+          "mark": "!asked"
         }
       ]
     },
@@ -550,7 +786,7 @@
         "#..............#",
         "#..............#",
         "#..............#",
-        "#......==......#",
+        "#....kkkkkk....#",
         "===============#",
         "#.......=......#",
         "########=#######"
@@ -768,12 +1004,12 @@
           "x": 7,
           "y": 7,
           "art": "sign",
-          "name": "Papan tanda",
+          "name": "Road sign",
           "talk": [
             {
               "say": [
                 "JALAN ARA BERJAYA",
-                "Kawasan perumahan."
+                "Housing area."
               ]
             }
           ]
@@ -871,7 +1107,7 @@
       ]
     },
     "simpang": {
-      "name": "Simpang",
+      "name": "Junction · Hafiz's House",
       "edges": {
         "up": "masjid_luar",
         "left": "ara",
@@ -881,9 +1117,9 @@
         "########=#######",
         "#.......=..~~~.#",
         "#.......=..~~~.#",
-        "#.f.....=......#",
         "#.......=......#",
         "#.......=......#",
+        "#..==...=......#",
         "=========......#",
         "#.......=...f..#",
         "########=#######"
@@ -901,18 +1137,6 @@
             }
           ],
           "name": "Papan tanda"
-        },
-        {
-          "x": 3,
-          "y": 1,
-          "art": "coconut",
-          "h": 2
-        },
-        {
-          "x": 5,
-          "y": 4,
-          "art": "banana",
-          "h": 2
         },
         {
           "x": 13,
@@ -947,6 +1171,189 @@
             }
           ],
           "name": "Bangku"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "art": "bike",
+          "name": "Hafiz's bicycle",
+          "talk": [
+            {
+              "if": "star:bike",
+              "then": [
+                {
+                  "say": [
+                    "(The torchlight and his mother's clinic card.)"
+                  ],
+                  "who": "player"
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "(Hafiz's bicycle.)",
+                    "(A torchlight and his mother's clinic card are in the basket.)",
+                    "(Why does he need a torchlight?)"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "star": "bike"
+                },
+                {
+                  "sfx": "clue"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "buildings": [
+        {
+          "x": 1,
+          "y": 1,
+          "w": 6,
+          "h": 4,
+          "art": "house"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "hafiz",
+          "name": "Hafiz",
+          "sprite": "hafiz",
+          "x": 6,
+          "y": 5,
+          "mark": "star:amir&!star:hafiz",
+          "talk": [
+            {
+              "if": "boss",
+              "then": [
+                {
+                  "say": [
+                    "Hafiz... I'm sorry. I heard what everyone said about you, and I didn't ask you first."
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "...Thanks, Danial. Nobody asked me before."
+                  ]
+                },
+                {
+                  "say": [
+                    "Want me to help carry your mum's medicine tonight?"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "Okay. Thank you."
+                  ]
+                },
+                {
+                  "set": "ended"
+                },
+                {
+                  "sfx": "win"
+                },
+                {
+                  "fade": "out"
+                },
+                {
+                  "banner": "End of Act 1",
+                  "sub": "Guard your tongue. Ask before you judge."
+                },
+                {
+                  "fade": "in"
+                },
+                {
+                  "say": [
+                    "Thank you for playing Act 1! Act 2 is coming soon."
+                  ],
+                  "who": ""
+                }
+              ],
+              "else": [
+                {
+                  "if": "star:hafiz",
+                  "then": [
+                    {
+                      "say": [
+                        "Ustaz Airil was looking for you. He's at the masjid, north of here."
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "if": "star:bike",
+                      "then": [
+                        {
+                          "say": [
+                            "Hafiz, are you okay?"
+                          ],
+                          "who": "player"
+                        },
+                        {
+                          "say": [
+                            "My mum is sick. At night I use the torchlight to fetch her water and medicine.",
+                            "So I fall asleep in class. I know what everyone says about me."
+                          ]
+                        },
+                        {
+                          "star": "hafiz"
+                        },
+                        {
+                          "sfx": "clue"
+                        },
+                        {
+                          "say": [
+                            "(Clue noted ★)"
+                          ],
+                          "who": "player"
+                        },
+                        {
+                          "say": [
+                            "Ustaz Airil was looking for you. He's at the masjid, north of here."
+                          ]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "say": [
+                            "..."
+                          ]
+                        },
+                        {
+                          "say": [
+                            "(Hafiz looks tired. He doesn't want to talk.)"
+                          ],
+                          "who": "player"
+                        },
+                        {
+                          "if": "star:amir",
+                          "then": [
+                            {
+                              "say": [
+                                "(His bicycle is right there. Nana said: go look, don't guess.)"
+                              ],
+                              "who": "player"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -963,7 +1370,7 @@
         "#.......=......#",
         "#.......=......#",
         "#.......=......#",
-        "#===============",
+        "#kkkkkkkkkkkkkkk",
         "#.......=...f..#",
         "################"
       ],
@@ -994,7 +1401,7 @@
               "then": [
                 {
                   "say": [
-                    "SEMBANG BOLEH, MENGUMPAT JANGAN!",
+                    "DON'T BACKBITE!",
                     "\"I didn't say his name\" is not an excuse. If people know who you mean, it can still hurt him."
                   ]
                 }
@@ -1002,7 +1409,7 @@
               "else": [
                 {
                   "say": [
-                    "SEMBANG BOLEH, MENGUMPAT JANGAN!",
+                    "DON'T BACKBITE!",
                     "\"I didn't say his name\" is not an excuse. If people know who you mean, it can still hurt him."
                   ]
                 },
@@ -1010,44 +1417,7 @@
                   "star": "kedai"
                 },
                 {
-                  "say": [
-                    "(Clue noted ★)"
-                  ],
-                  "who": "player"
-                }
-              ]
-            }
-          ],
-          "name": "Papan Kedai Pak Mat"
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "art": "bike",
-          "talk": [
-            {
-              "if": "star:bike",
-              "then": [
-                {
-                  "say": [
-                    "(Hafiz's bicycle.)",
-                    "(A torchlight and his mother's clinic card are in the basket.)",
-                    "(Why does he need a torchlight?)"
-                  ],
-                  "who": "player"
-                }
-              ],
-              "else": [
-                {
-                  "say": [
-                    "(Hafiz's bicycle.)",
-                    "(A torchlight and his mother's clinic card are in the basket.)",
-                    "(Why does he need a torchlight?)"
-                  ],
-                  "who": "player"
-                },
-                {
-                  "star": "bike"
+                  "sfx": "clue"
                 },
                 {
                   "say": [
@@ -1058,7 +1428,7 @@
               ]
             }
           ],
-          "name": "Basikal Hafiz"
+          "name": "Kedai Pak Mat's board"
         },
         {
           "x": 1,
@@ -1093,8 +1463,8 @@
               "then": [
                 {
                   "say": [
-                    "Oh, Danial! Terima kasih sebab tolong hantar nasi lemak ni.",
-                    "Letak dekat situ dulu. Hati-hati jalan, ya!"
+                    "Oh, Danial! Thank you for bringing the nasi lemak.",
+                    "Just put it there first. Walk carefully, okay!"
                   ]
                 },
                 {
@@ -1102,6 +1472,22 @@
                 },
                 {
                   "set": "delivered"
+                },
+                {
+                  "sfx": "item"
+                },
+                {
+                  "emote": "kiah",
+                  "icon": "!"
+                },
+                {
+                  "sfx": "alert"
+                },
+                {
+                  "say": [
+                    "Danial! Come here, come and eat first!"
+                  ],
+                  "who": "kiah"
                 }
               ],
               "else": [
@@ -1110,14 +1496,14 @@
                   "then": [
                     {
                       "say": [
-                        "Hati-hati jalan, ya!"
+                        "Walk carefully, okay!"
                       ]
                     }
                   ],
                   "else": [
                     {
                       "say": [
-                        "Morning, Danial! Mana nasi lemak ibu kamu hari ni?"
+                        "Morning, Danial! Where's your Ibu's nasi lemak today?"
                       ]
                     }
                   ]
@@ -1138,51 +1524,72 @@
               "then": [
                 {
                   "say": [
-                    "But has anyone asked Hafiz how he is?"
+                    "Amir was talking about Hafiz too. He's fishing by the river past the field. Go east."
                   ]
                 }
               ],
               "else": [
                 {
-                  "say": [
-                    "Danial! Makan dulu. Why the long face?"
-                  ]
-                },
-                {
-                  "say": [
-                    "Everyone's talking about Hafiz."
+                  "if": "delivered",
+                  "then": [
+                    {
+                      "say": [
+                        "Danial! Eat first. Why the long face?"
+                      ]
+                    },
+                    {
+                      "say": [
+                        "Everyone's talking about Hafiz."
+                      ],
+                      "who": "player"
+                    },
+                    {
+                      "say": [
+                        "When people gossip here, I change the topic. 'Want to add any kuih?'"
+                      ]
+                    },
+                    {
+                      "say": [
+                        "Haha, does that work?"
+                      ],
+                      "who": "player"
+                    },
+                    {
+                      "say": [
+                        "Every time! And if I have nothing good to say, I stay silent.",
+                        "But has anyone asked Hafiz how he is?"
+                      ]
+                    },
+                    {
+                      "star": "kiah"
+                    },
+                    {
+                      "sfx": "clue"
+                    },
+                    {
+                      "say": [
+                        "(Clue noted ★)"
+                      ],
+                      "who": "player"
+                    },
+                    {
+                      "say": [
+                        "Amir was talking about Hafiz just now. He's fishing by the river, past the field. Go east."
+                      ]
+                    }
                   ],
-                  "who": "player"
-                },
-                {
-                  "say": [
-                    "When people gossip here, I change the topic. 'Nak tambah kuih?'"
+                  "else": [
+                    {
+                      "say": [
+                        "Send your Ibu's nasi lemak to Uncle Sharvin first, then come and eat!"
+                      ]
+                    }
                   ]
-                },
-                {
-                  "say": [
-                    "Haha, does that work?"
-                  ],
-                  "who": "player"
-                },
-                {
-                  "say": [
-                    "Every time! And if I have nothing good to say, I stay silent.",
-                    "But has anyone asked Hafiz how he is?"
-                  ]
-                },
-                {
-                  "star": "kiah"
-                },
-                {
-                  "say": [
-                    "(Clue noted ★)"
-                  ],
-                  "who": "player"
                 }
               ]
             }
-          ]
+          ],
+          "mark": "delivered&!star:kiah"
         },
         {
           "id": "pakmat",
@@ -1214,7 +1621,7 @@
                 },
                 {
                   "say": [
-                    "Tak pun! Nobody checked. When you hear news, check if it's true first.",
+                    "Not at all! Nobody checked. When you hear news, check if it's true first.",
                     "Then someone told Pak Long that Pak Su hates him, and told Pak Su the same thing."
                   ]
                 },
@@ -1233,6 +1640,9 @@
                   "star": "pakmat"
                 },
                 {
+                  "sfx": "clue"
+                },
+                {
                   "say": [
                     "(Clue noted ★)"
                   ],
@@ -1247,29 +1657,28 @@
         {
           "id": "gossip",
           "x": 1,
-          "y": 5,
+          "y": 4,
           "w": 14,
-          "h": 3,
+          "h": 4,
           "script": [
             {
-              "emote": "pakmat",
-              "icon": "…"
+              "sfx": "alert"
             },
             {
               "say": [
-                "Budak Hafiz tu malas betul. Asyik tidur dalam kelas je!"
+                "That Hafiz boy is so lazy. Always sleeping in class!"
               ],
-              "who": "Orang kampung"
+              "who": "Villager"
             },
             {
               "say": [
-                "Entah-entah main game sampai pagi."
+                "Probably plays games until morning."
               ],
-              "who": "Orang kampung"
+              "who": "Villager"
             },
             {
               "say": [
-                "(Betul ke? Hafiz tak macam tu pun...)"
+                "(Is that true? Hafiz isn't like that...)"
               ],
               "who": "player"
             }
@@ -1291,7 +1700,7 @@
         "#.......=......#",
         "#.......=......#",
         "=========......#",
-        "#~~~.........f.#",
+        "#~~~zzz......f.#",
         "################"
       ],
       "buildings": [
@@ -1396,51 +1805,73 @@
               "then": [
                 {
                   "say": [
-                    "A secret is an amanah."
+                    "Go and see Hafiz yourself. His house is at the junction, north of here."
                   ]
                 }
               ],
               "else": [
                 {
-                  "say": [
-                    "Last year my best friend told me a secret. I told the whole kampung."
-                  ]
-                },
-                {
-                  "say": [
-                    "What did you do after that?"
+                  "if": "star:kiah",
+                  "then": [
+                    {
+                      "say": [
+                        "Last year my best friend told me a secret. I told the whole kampung."
+                      ]
+                    },
+                    {
+                      "say": [
+                        "What did you do after that?"
+                      ],
+                      "who": "player"
+                    },
+                    {
+                      "say": [
+                        "I asked Allah for forgiveness first. Then I said sorry to him.",
+                        "A secret is an amanah. I should have kept it."
+                      ]
+                    },
+                    {
+                      "say": [
+                        "So why are you talking about Hafiz?"
+                      ],
+                      "who": "player"
+                    },
+                    {
+                      "say": [
+                        "...Oh."
+                      ]
+                    },
+                    {
+                      "star": "amir"
+                    },
+                    {
+                      "sfx": "clue"
+                    },
+                    {
+                      "say": [
+                        "(Clue noted ★)"
+                      ],
+                      "who": "player"
+                    },
+                    {
+                      "say": [
+                        "(I should go and see Hafiz myself. His house is at the junction, up north.)"
+                      ],
+                      "who": "player"
+                    }
                   ],
-                  "who": "player"
-                },
-                {
-                  "say": [
-                    "I asked Allah for forgiveness first. Then I said sorry to him.",
-                    "A secret is an amanah. I should have kept it."
+                  "else": [
+                    {
+                      "say": [
+                        "Shh... the fish are biting."
+                      ]
+                    }
                   ]
-                },
-                {
-                  "say": [
-                    "So why are you talking about Hafiz?"
-                  ],
-                  "who": "player"
-                },
-                {
-                  "say": [
-                    "...Oh."
-                  ]
-                },
-                {
-                  "star": "amir"
-                },
-                {
-                  "say": [
-                    "(Clue noted ★)"
-                  ],
-                  "who": "player"
                 }
               ]
             }
-          ]
+          ],
+          "mark": "star:kiah&!star:amir"
         }
       ]
     }
@@ -1616,6 +2047,98 @@
     "airil": {
       "w": 16,
       "h": 20
+    },
+    "mother": {
+      "w": 16,
+      "h": 20
+    },
+    "makcik": {
+      "w": 16,
+      "h": 20
+    },
+    "sharvin": {
+      "w": 16,
+      "h": 20
+    },
+    "pakmat": {
+      "w": 16,
+      "h": 20
+    },
+    "amir": {
+      "w": 16,
+      "h": 20
+    },
+    "hafiz": {
+      "w": 16,
+      "h": 20
+    },
+    "elder": {
+      "w": 16,
+      "h": 20
     }
-  }
+  },
+  "objectives": [
+    {
+      "text": "Take the nasi lemak from the table.",
+      "until": "nasi|delivered"
+    },
+    {
+      "text": "Bring the nasi lemak to Uncle Sharvin's stall (Jalan Ayam Pilah, south).",
+      "until": "delivered"
+    },
+    {
+      "text": "Mak Cik Kiah is calling you at the warung.",
+      "until": "star:kiah"
+    },
+    {
+      "text": "Find Amir fishing by the river, past the field (east).",
+      "until": "star:amir"
+    },
+    {
+      "text": "Visit Hafiz at his house by the junction.",
+      "until": "star:hafiz"
+    },
+    {
+      "text": "Ustaz Airil is at the masjid (north). Read every board on the way!",
+      "until": "boss"
+    },
+    {
+      "text": "Make things right with Hafiz.",
+      "until": "ended"
+    },
+    {
+      "text": "Act 1 complete. Thank you for playing!",
+      "until": "never"
+    }
+  ],
+  "knowledge": [
+    {
+      "text": "Ghibah is saying something about a person that they would dislike, even if it is true. Fitnah is saying something about them that is not true.",
+      "source": "Sahih Muslim 2589 (surau notice board)"
+    },
+    {
+      "text": "Allah tells us not to do ghibah. It is compared to eating the flesh of your dead brother.",
+      "source": "Surah Al-Hujurat, verse 12 (wakaf sign)"
+    },
+    {
+      "text": "'I didn't say his name' is not an excuse. If people know who you mean, it can still hurt him.",
+      "source": "Board outside Kedai Pak Mat"
+    },
+    {
+      "text": "Telling someone who can help, like a teacher you trust, is different from gossip.",
+      "source": "School gate notice"
+    },
+    {
+      "text": "When you hear news, check if it is true first. Carrying stories between people to make them fight is called namimah.",
+      "source": "Pak Mat"
+    },
+    {
+      "text": "When people gossip, change the topic. If you have nothing good to say, stay silent. Ask the person how they are.",
+      "source": "Mak Cik Kiah"
+    },
+    {
+      "text": "If you gossiped and regret it, ask Allah for forgiveness first, then say sorry. A secret is an amanah: keep it.",
+      "source": "Amir"
+    }
+  ]
 }

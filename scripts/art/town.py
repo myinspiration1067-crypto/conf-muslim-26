@@ -207,6 +207,28 @@ def window_tile():
     px(im, 8, 4, WOOD); [px(im, 8, y, WOOD) for y in range(3, 12)]
     return im
 
+def paving():
+    im = canvas(1, 1)
+    for y in range(16):
+        for x in range(16):
+            edge = (y % 8 == 0) or ((x + (4 if (y // 8) % 2 else 0)) % 8 == 0)
+            px(im, x, y, (150, 140, 128) if edge else (196, 186, 168) if (x * 7 + y * 3) % 11 else (206, 198, 182))
+    return im
+def veg():
+    im = canvas(1, 1)
+    for y in range(16):
+        for x in range(16): px(im, x, y, (118, 80, 52) if y % 8 < 6 else (96, 64, 42))
+    for cx in (3, 8, 13):
+        for cy in (2, 10):
+            for dx, dy in ((0, 0), (-1, 1), (1, 1), (0, 1), (0, 2)): px(im, cx + dx, cy + dy, (80, 160, 70) if dy < 2 else (60, 130, 56))
+    return im
+def sand():
+    import random
+    r = random.Random(5); im = canvas(1, 1)
+    for y in range(16):
+        for x in range(16): px(im, x, y, (226, 204, 150) if r.random() > 0.15 else (206, 182, 128))
+    return im
+
 # ---------- characters (palette swaps of the base grids) ----------
 def chars():
     hair_man = lambda: [r.replace("w", "k") for r in man()]
@@ -227,14 +249,13 @@ def build(out="public/assets"):
     assets = {"warung": warung(), "kedai": kedai(), "sekolah": sekolah(), "padang": padang(), "wakaf": wakaf(), "house2": house2(),
               "board": board(), "board2": board((150, 90, 50)), "sign": sign(), "bike": bike(), "bench": bench(), "cat": cat(), "chicken": chicken(),
               "lamp": lamp(), "mailbox": mailbox(), "motor": motor(), "coconut": tall_tree("coconut"), "banana": tall_tree("banana"),
-              "clothesline": clothesline(), "bed": bed(), "table": table(), "fence": fence(), "rug": rug(), "window": window_tile()}
+              "clothesline": clothesline(), "bed": bed(), "table": table(), "fence": fence(), "rug": rug(), "window": window_tile(), "paving": paving(), "veg": veg(), "sand": sand()}
     for k, im in assets.items(): im.save(f"{out}/{k}.png")
-    for k, (fn, kind, S2) in chars().items():
-        sheet(fn, kind, S2).save(f"{out}/{k}-walk.png"); sprite(fn(), S2).save(f"{out}/{k}.png")
+    # characters now come from scripts/art/team/chibi.py
     # preview
     os.makedirs("_art", exist_ok=True)
     sh = Image.new("RGBA", (16 * 32, 8 * 32), (98, 168, 82, 255)); x = y = 4
-    for k, im in list(assets.items()) + [(k, Image.open(f"{out}/{k}.png")) for k in chars()]:
+    for k, im in list(assets.items()):
         if x + im.width > sh.width: x, y = 4, y + 68
         sh.alpha_composite(im, (x, y)); x += im.width + 6
     sh.resize((sh.width * 2, sh.height * 2), Image.NEAREST).save("_art/town.png"); print("ok", len(assets))
