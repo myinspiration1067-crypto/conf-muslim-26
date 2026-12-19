@@ -2,7 +2,15 @@
 
 Team build for the Conf Muslim '26 Hackathon (Sat 19 Dec 2026, Sunway University).
 
-> Project name, track and pitch: TODO, decided on the day.
+> Track: Islamic Technology & Gamified Learning. A 2D top-down story RPG: a little boy walks through his village in Act 1, helps villagers through learning minigames, and can ask the village elder questions (answered only from the game's own sourced content, via Nebius).
+
+**Live:** https://conf-muslim-26.vercel.app (every push to `main` redeploys)
+
+## Team workflow
+
+- **Content team:** edit only `content/act1.json`. Replace every `PLACEHOLDER`. Each minigame is one of three types: `order` (put steps in order), `match` (pairs, Arabic works), `quiz` (multiple choice, `answer` is the 0-based index of the right choice). Every minigame needs a real `source`. NPC `x`/`y` are tile positions on a 30×20 map (keep them off houses/trees; ask before moving).
+- **Art:** drop PNGs into `public/assets/` with these exact names and they replace the coloured blocks: `player.png`, `npc.png` (tinted per NPC colour; a white/light base sprite works best), `grass.png`, `path.png`, `tree.png`, `house.png`, `water.png`, `flower.png`. Square, ideally 16×16 or 32×32, pixel art. Note the licence of each pack (CC0 preferred) for the README.
+- **Run locally:** `npm install`, then `npm run dev`. The elder needs `vercel dev` (or the live site) because it calls `/api/ask`.
 
 ## Submission checklist (cutoff 15:30 MYT, aim for 14:50)
 
