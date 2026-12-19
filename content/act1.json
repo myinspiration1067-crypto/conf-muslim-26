@@ -317,7 +317,7 @@
                       "else": [
                         {
                           "say": [
-                            "Aduh, that's not right! Go back and look for it."
+                            "Oops, that's not right! Go back and look for it."
                           ]
                         },
                         {
@@ -1912,7 +1912,7 @@
       "type": "quiz",
       "title": "Ustaz Airil's Quiz",
       "leaveOnWrong": true,
-      "wrong": "Aduh, that's not right! Go back and look for it.",
+      "wrong": "Oops, that's not right! Go back and look for it.",
       "questions": [
         {
           "q": "You say something true about a friend, but he'd dislike it. What is it?",
@@ -1922,7 +1922,7 @@
             "Namimah"
           ],
           "answer": 0,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "And if it's not true?",
@@ -1932,7 +1932,7 @@
             "Ghibah"
           ],
           "answer": 1,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "Which surah tells us not to do ghibah?",
@@ -1942,7 +1942,7 @@
             "Al-Ikhlas"
           ],
           "answer": 1,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "What is ghibah compared to eating?",
@@ -1952,7 +1952,7 @@
             "Stolen food"
           ],
           "answer": 1,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "You hear shocking news. What's first?",
@@ -1962,7 +1962,7 @@
             "Post it online"
           ],
           "answer": 1,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "Carrying stories to make people fight?",
@@ -1972,7 +1972,7 @@
             "Sabar"
           ],
           "answer": 0,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "Your friends start gossiping. What can you do?",
@@ -1982,7 +1982,7 @@
             "Gossip louder"
           ],
           "answer": 1,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "You have nothing good to say?",
@@ -1992,7 +1992,7 @@
             "Make something up"
           ],
           "answer": 0,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "You gossiped and regret it. What's first?",
@@ -2002,7 +2002,7 @@
             "Blame someone else"
           ],
           "answer": 0,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         },
         {
           "q": "A friend tells you a harmless secret?",
@@ -2012,7 +2012,7 @@
             "Tell the whole kampung"
           ],
           "answer": 1,
-          "explain": "Betul! So you were listening!"
+          "explain": "Correct! So you were listening!"
         }
       ],
       "source": "Sahih Muslim 2589 · Surah Al-Hujurat 49:12 · lessons from Pak Mat, Mak Cik Kiah and Amir",
