@@ -21,13 +21,13 @@ Submit on the Developer Hub (`build.theconfidentmuslim.app/submit`). Share the r
 
 ## How we're scored (organiser IG post, 18 Dec)
 
-Round 1 (15:30–16:30): five judges score every submission 1–10 on each of:
+Round 1 (15:30–16:30): five judges score every submission 1–10 on each of (weights from the Hub submit page):
 
-1. **Working build**
-2. **Technical quality**
-3. **Problem & track fit**
-4. **Originality**
-5. **Submission clarity**
+1. **Working build** (30)
+2. **Technical quality** (20)
+3. **Problem & track fit** (20)
+4. **Originality** (15)
+5. **Submission clarity** (15)
 
 They look at the demo video, public repo, live link, description and the sponsor tools used (so name Kiro / Nebius in techStack if we use them). "A working core beats visual polish."
 
@@ -49,7 +49,8 @@ cp .env.example .env   # fill in keys, never commit .env
 ```
 
 Model calls go through server code only. Nebius Token Factory is OpenAI-compatible:
-base URL `https://api.tokenfactory.nebius.com/v1/`, key in `NEBIUS_API_KEY`.
+base URL `https://api.tokenfactory.eu-south1.nebius.com/v1/` (what the Token Factory console shows), key in `NEBIUS_API_KEY`.
+Check the key works: `node --env-file=.env scripts/nebius-check.mjs`.
 Save two or three real responses to replay if the network or rate limit fails on stage.
 
 ## Schedule (IG venue post)
