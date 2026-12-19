@@ -296,6 +296,7 @@ pad.querySelectorAll('button').forEach((b) => {
 });
 
 lessons.list = content.knowledge || [];
+window.__state = state; // demo/test hook
 
 // ---------- boot: title menu, acts, save slots ----------
 let bootData = null;
