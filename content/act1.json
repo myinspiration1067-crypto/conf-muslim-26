@@ -1,58 +1,76 @@
 {
   "_howto": "CONTENT TEAM: edit only the text in this file. Keep the shape. Every minigame needs a 'source' (Quran ayah, hadith ref, or book) so the elder NPC can cite it. Placeholder text is marked PLACEHOLDER.",
-
   "title": "PLACEHOLDER: Game title",
   "act": "Act 1: PLACEHOLDER act name",
-  "player": { "name": "Adam" },
-
+  "player": {
+    "name": "Adam"
+  },
   "intro": [
     "PLACEHOLDER: opening line 1. Who is the boy, where is he?",
     "PLACEHOLDER: opening line 2. What does he want today?",
     "Use the arrow keys or WASD to walk. Press SPACE near someone to talk."
   ],
-
   "npcs": [
     {
       "id": "elder",
       "name": "Tok Wan",
-      "x": 14, "y": 6,
+      "x": 14,
+      "y": 6,
       "color": "#e8d5a3",
       "role": "elder",
       "lines": [
         "PLACEHOLDER: Assalamualaikum, Adam!",
         "PLACEHOLDER: Help the people of the village and come back to me.",
         "You can ask me anything about what you've learned today."
-      ]
+      ],
+      "sprite": "elder"
     },
     {
       "id": "npc1",
       "name": "PLACEHOLDER Pak Imam",
-      "x": 6, "y": 4,
+      "x": 6,
+      "y": 5,
       "color": "#7fb3d5",
-      "lines": ["PLACEHOLDER: The prayer is soon. Can you show me the steps of wudu in the right order?"],
+      "lines": [
+        "PLACEHOLDER: The prayer is soon. Can you show me the steps of wudu in the right order?"
+      ],
       "minigame": "order1",
-      "after": ["PLACEHOLDER: MashaAllah, well done!"]
+      "after": [
+        "PLACEHOLDER: MashaAllah, well done!"
+      ],
+      "sprite": "man"
     },
     {
       "id": "npc2",
       "name": "PLACEHOLDER Kak Aisyah",
-      "x": 22, "y": 12,
+      "x": 22,
+      "y": 13,
       "color": "#f1948a",
-      "lines": ["PLACEHOLDER: I'm teaching my little brother his Arabic letters. Can you match them?"],
+      "lines": [
+        "PLACEHOLDER: I'm teaching my little brother his Arabic letters. Can you match them?"
+      ],
       "minigame": "match1",
-      "after": ["PLACEHOLDER: Shukran, Adam!"]
+      "after": [
+        "PLACEHOLDER: Shukran, Adam!"
+      ],
+      "sprite": "girl"
     },
     {
       "id": "npc3",
       "name": "PLACEHOLDER Uncle Musa",
-      "x": 8, "y": 14,
+      "x": 8,
+      "y": 14,
       "color": "#82e0aa",
-      "lines": ["PLACEHOLDER: Let's see what you know. Answer my questions!"],
+      "lines": [
+        "PLACEHOLDER: Let's see what you know. Answer my questions!"
+      ],
       "minigame": "quiz1",
-      "after": ["PLACEHOLDER: You know so much already!"]
+      "after": [
+        "PLACEHOLDER: You know so much already!"
+      ],
+      "sprite": "man"
     }
   ],
-
   "minigames": {
     "order1": {
       "type": "order",
@@ -76,10 +94,22 @@
       "title": "PLACEHOLDER: Arabic letters",
       "prompt": "Match each letter to its name.",
       "pairs": [
-        ["ا", "Alif"],
-        ["ب", "Ba"],
-        ["ت", "Ta"],
-        ["ث", "Tha"]
+        [
+          "ا",
+          "Alif"
+        ],
+        [
+          "ب",
+          "Ba"
+        ],
+        [
+          "ت",
+          "Ta"
+        ],
+        [
+          "ث",
+          "Tha"
+        ]
       ],
       "source": "PLACEHOLDER: Iqra book 1",
       "success": "PLACEHOLDER: You know your first letters!"
@@ -90,13 +120,21 @@
       "questions": [
         {
           "q": "PLACEHOLDER: How many daily prayers are there?",
-          "choices": ["3", "5", "7"],
+          "choices": [
+            "3",
+            "5",
+            "7"
+          ],
           "answer": 1,
           "explain": "PLACEHOLDER: There are five daily prayers."
         },
         {
           "q": "PLACEHOLDER: Second question?",
-          "choices": ["A", "B", "C"],
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ],
           "answer": 0,
           "explain": "PLACEHOLDER: why A is right."
         }
@@ -105,7 +143,6 @@
       "success": "PLACEHOLDER: Great job!"
     }
   },
-
   "ending": [
     "PLACEHOLDER: Tok Wan smiles. 'You helped everyone today, Adam.'",
     "PLACEHOLDER: To be continued in Act 2..."
