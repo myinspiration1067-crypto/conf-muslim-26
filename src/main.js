@@ -151,7 +151,7 @@ class World extends Phaser.Scene {
   }
 }
 
-new Phaser.Game({
+window.game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   backgroundColor: '#0b0c10',
