@@ -1,0 +1,32 @@
+{
+  "name": "conf-muslim-26",
+  "version": "1.0.0",
+  "description": "Team build for the Conf Muslim '26 Hackathon (Sat 19 Dec 2026, Sunway University).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myinspiration1067-crypto/conf-muslim-26.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/myinspiration1067-crypto/conf-muslim-26/issues"
+  },
+  "homepage": "https://github.com/myinspiration1067-crypto/conf-muslim-26#readme",
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}
