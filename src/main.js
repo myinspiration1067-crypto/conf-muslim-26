@@ -67,7 +67,7 @@ class World extends Phaser.Scene {
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const t = TILES[rows[y][x]] || TILES['.'], px = x * T + T / 2, py = y * T + T / 2;
       if (tex(t.under)) this.add.image(px, py, t.under).setDisplaySize(T, T);
-      if (tex(t.art)) this.add.image(px, py, t.art).setDisplaySize(T, T).setDepth(t.depth ? py : 0);
+      if (tex(t.art)) this.add.image(px, py, t.art).setDisplaySize(T, T).setDepth(t.depth ? py + T / 2 : 0);
       if (t.solid) walls.add(this.add.zone(px, py, T, T));
     }
 
@@ -95,7 +95,7 @@ class World extends Phaser.Scene {
       const sprite = tex(`${key}-walk`) ? this.add.sprite(px, py, `${key}-walk`, 0) : tex(key) ? this.add.image(px, py, key).setDisplaySize(T, T) : this.add.rectangle(px, py, T * 0.7, T * 0.85, 0xffffff);
       sprite.charKey = key;
       const head = sprite.anims ? this.fitChar(sprite, key) : T * 0.5; const lo = head + 6, mo = head + 20;
-      sprite.setDepth(py);
+      sprite.setDepth(py + T / 2);
       const zone = this.add.zone(px, py, T * 0.8, T * 0.8); walls.add(zone);
       const label = this.add.text(px, py - lo, n.name, { fontFamily: 'Courier New', fontSize: '11px', color: '#fff', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9000);
       const markText = this.add.text(px, py - mo, '!', { fontFamily: 'Courier New', fontSize: '16px', color: '#f4d35e', stroke: '#000', strokeThickness: 3, fontStyle: 'bold' }).setOrigin(0.5).setDepth(9000);
@@ -179,7 +179,7 @@ class World extends Phaser.Scene {
       this.animate(s, prop === 'x' ? 'side' : to < from ? 'up' : 'down');
       this.tweens.add({
         targets: s, [prop]: to, duration: dist * speed,
-        onUpdate: () => { s.setDepth(s.y); if (t.isPlayer) s.body.reset(s.x, s.y); else { t.label.setPosition(s.x, s.y - t.lo); t.markText.setPosition(s.x, s.y - t.mo); } },
+        onUpdate: () => { s.setDepth(s.y + T / 2); if (t.isPlayer) s.body.reset(s.x, s.y); else { t.label.setPosition(s.x, s.y - t.lo); t.markText.setPosition(s.x, s.y - t.mo); } },
         onComplete: resolve,
       });
     });
@@ -245,7 +245,7 @@ class World extends Phaser.Scene {
     if (dx && dy) this.player.body.velocity.normalize().scale(v);
     if (dx) this.player.setFlipX(dx < 0);
     if (dx || dy) this.animate(this.player, dx ? 'side' : dy < 0 ? 'up' : 'down'); else this.stand(this.player);
-    this.player.setDepth(this.player.y);
+    this.player.setDepth(this.player.y + T / 2 - 1); // sort by feet, not the middle
     const near = this.nearest();
     this.hint.setVisible(!!near && !state.busy);
     if (near) this.hint.setPosition(near.sprite.x, near.sprite.y - (near.zone ? near.mo + 2 : T * ((near.h || 1) * 0.9 + 0.2)));
