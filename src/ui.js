@@ -251,6 +251,7 @@ function catchWords(g) {
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); me.dir = d; });
       ['pointerup', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => { if (me.dir === d) me.dir = 0; }));
     });
+    window.__catch = { me, cpu, get words() { return words; } }; // test/demo hook
     const pick = () => {
       const live = words.filter((w) => !w.gone && w.y < GROUND - CH);
       const pool = Math.random() < mistake ? live : live.filter((w) => w.good);
@@ -339,7 +340,7 @@ function bossFight(g) {
       ['pointerup', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => { if (me.dir === d) me.dir = 0; }));
     });
     box.querySelector('[data-j]').addEventListener('pointerdown', (e) => { e.preventDefault(); jumpReq = true; });
-    window.__boss = { me, get bubbles() { return bubbles; }, get phase() { return phase; }, get qi() { return qi; } }; // test hook
+    window.__boss = { jump: () => { jumpReq = true; }, me, get bubbles() { return bubbles; }, get phase() { return phase; }, get qi() { return qi; } }; // test hook
     const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
     const startQuestion = () => {
       const q = Q[qi]; const right = q.choices[q.answer];
