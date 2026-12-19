@@ -22,6 +22,7 @@ export function say(name, lines) {
     let i = 0, timer = null, full = '';
     const show = () => {
       full = lines[i]; let n = 0; text.textContent = '';
+      const ar = /[\u0600-\u06FF]/.test(full); text.dir = ar ? 'rtl' : 'ltr'; text.classList.toggle('arabic', ar);
       clearInterval(timer);
       timer = setInterval(() => { n += 1; text.textContent = full.slice(0, n); voice(name, full[n - 1] || ''); if (n >= full.length) clearInterval(timer); }, 22);
     };
