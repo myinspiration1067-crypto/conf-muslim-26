@@ -26,7 +26,7 @@ export function say(name, lines) {
     };
     const next = (e) => {
       if (e.type === 'keydown' && ![' ', 'Enter', 'e', 'E'].includes(e.key)) return;
-      e.preventDefault();
+      e.preventDefault(); e.stopImmediatePropagation();
       if (text.textContent.length < full.length) { clearInterval(timer); text.textContent = full; return; }
       i += 1;
       if (i < lines.length) return show();

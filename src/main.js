@@ -88,6 +88,9 @@ class World extends Phaser.Scene {
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,E', false);
     this.touch = { up: false, down: false, left: false, right: false };
     this.bindDpad();
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === ' ' || e.key === 'e' || e.key === 'E' || e.key === 'Enter') && !e.repeat && !isOpen()) { e.preventDefault(); this.interact(); }
+    });
 
     hud();
     this.run(() => say(content.player.name, content.intro));
@@ -147,7 +150,6 @@ class World extends Phaser.Scene {
     const dy = (k.UP.isDown || k.W.isDown || t.up ? -1 : 0) + (k.DOWN.isDown || k.S.isDown || t.down ? 1 : 0);
     this.player.body.setVelocity(dx * v, dy * v);
     if (dx && dy) this.player.body.velocity.normalize().scale(v);
-    if (Phaser.Input.Keyboard.JustDown(k.SPACE) || Phaser.Input.Keyboard.JustDown(k.E)) this.interact();
   }
 }
 
