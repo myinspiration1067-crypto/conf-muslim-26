@@ -2,14 +2,14 @@
   "_howto": "Engine data. Maps use the tile legend in src/main.js. Scripts use the steps listed at the top of src/script.js. Claude edits this from the content team's ideas.",
   "title": "PLACEHOLDER Game Title",
   "player": {
-    "name": "Adam"
+    "name": "Adi"
   },
-  "totalStars": 3,
+  "totalStars": 9,
   "start": {
-    "map": "kampung",
+    "map": "bilik",
     "at": [
-      9,
-      6
+      2,
+      2
     ],
     "script": [
       {
@@ -17,351 +17,175 @@
       },
       {
         "banner": "Act 1",
-        "sub": "PLACEHOLDER act name"
+        "sub": "Jaga Lidah"
       },
       {
         "say": [
-          "PLACEHOLDER: It's a bright morning in the kampung.",
-          "PLACEHOLDER: Adam is looking for something to do..."
+          "(Zzz...)"
         ],
         "who": "player"
       },
       {
-        "emote": "elder",
+        "emote": "mother",
         "icon": "!"
       },
       {
-        "move": "elder",
+        "shake": 300
+      },
+      {
+        "move": "mother",
         "to": [
-          10,
-          6
+          3,
+          3
         ],
-        "speed": 200
+        "speed": 160
       },
       {
         "say": [
-          "Adam! Assalamualaikum!",
-          "PLACEHOLDER: The village needs your help today. Go and help Pak Imam at the masjid, Kak Aisyah by her house, and Uncle Musa.",
-          "Come back to me when you're done."
+          "ADI! Bangun! It's already bright outside!",
+          "Sleeping again after Subuh? How many times Mak has told you?"
         ],
-        "who": "elder"
+        "who": "mother"
       },
       {
-        "camera": [
-          4,
+        "say": [
+          "(Uh oh.)"
+        ],
+        "who": "player"
+      },
+      {
+        "move": "mother",
+        "to": [
+          6,
           3
         ]
       },
       {
-        "wait": 400
-      },
-      {
         "say": [
-          "(That's the masjid, up the road.)"
+          "Come here. I need you to do something."
         ],
-        "who": "player"
-      },
-      {
-        "camera": "player"
-      },
-      {
-        "move": "elder",
-        "to": [
-          13,
-          3
-        ],
-        "speed": 200
-      },
-      {
-        "say": [
-          "Walk with the arrow keys or WASD. Press SPACE near someone to talk."
-        ],
-        "who": "Tip"
+        "who": "mother"
       }
     ]
   },
   "maps": {
-    "kampung": {
-      "name": "Kampung",
-      "edges": {
-        "right": "rumah",
-        "down": "sawah"
-      },
+    "bilik": {
+      "name": "Bilik Adi",
+      "background": "#1a1410",
       "layout": [
-        "################",
-        "#..........=...#",
-        "#..........=.f.#",
-        "#..........=...#",
-        "#..........=..##",
-        "#...==.....=...#",
-        "#===============",
-        "#.f........=...#",
-        "###########=####"
+        "WWWwWWWwWW",
+        "W,,,,,,,,W",
+        "W,,,,,,,,W",
+        "W,,,,,,,,W",
+        "W,,,,,,,,W",
+        "W,,,,,,,,W",
+        "WWWW,,WWWW"
       ],
-      "buildings": [
+      "exits": [
         {
-          "x": 2,
-          "y": 1,
-          "w": 6,
-          "h": 4,
-          "art": "masjid",
-          "door": {
-            "x": 4,
-            "y": 5,
-            "w": 2,
-            "to": "masjid",
-            "at": [
-              6,
-              8
-            ]
-          }
-        }
-      ],
-      "npcs": [
-        {
-          "id": "elder",
-          "name": "Tok Wan",
-          "sprite": "elder",
-          "x": 13,
-          "y": 3,
-          "mark": "allStars",
-          "talk": [
-            {
-              "if": "allStars",
-              "then": [
-                {
-                  "say": [
-                    "MashaAllah, Adam! You helped everyone today."
-                  ]
-                },
-                {
-                  "emote": "elder",
-                  "icon": "♥"
-                },
-                {
-                  "fade": "out"
-                },
-                {
-                  "banner": "End of Act 1",
-                  "sub": "PLACEHOLDER: to be continued..."
-                },
-                {
-                  "fade": "in"
-                },
-                {
-                  "say": [
-                    "You can still ask me anything you learned today."
-                  ]
-                },
-                {
-                  "ask": true
-                }
-              ],
-              "else": [
-                {
-                  "say": [
-                    "Have you helped everyone yet? Pak Imam is in the masjid.",
-                    "You can ask me about anything you've learned so far."
-                  ]
-                },
-                {
-                  "ask": true
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "rumah": {
-      "name": "Rumah Aisyah",
-      "edges": {
-        "left": "kampung",
-        "down": "sungai"
-      },
-      "layout": [
-        "################",
-        "#~~~~~.........#",
-        "#~~~~~.........#",
-        "#~~~~~.........#",
-        "#.....f........#",
-        "#..........=...#",
-        "============...#",
-        "#..........=..f#",
-        "###########=####"
-      ],
-      "buildings": [
-        {
-          "x": 8,
-          "y": 1,
-          "w": 6,
-          "h": 4,
-          "art": "house"
-        }
-      ],
-      "npcs": [
-        {
-          "id": "aisyah",
-          "name": "Kak Aisyah",
-          "sprite": "girl",
-          "x": 6,
-          "y": 5,
-          "mark": "!star:letters",
-          "talk": [
-            {
-              "if": "star:letters",
-              "then": [
-                {
-                  "say": [
-                    "Shukran again, Adam!"
-                  ]
-                }
-              ],
-              "else": [
-                {
-                  "say": [
-                    "PLACEHOLDER: I'm teaching my little brother his Arabic letters. Can you help me match them?"
-                  ]
-                },
-                {
-                  "minigame": "letters"
-                },
-                {
-                  "star": "letters"
-                },
-                {
-                  "emote": "aisyah",
-                  "icon": "♥"
-                },
-                {
-                  "say": [
-                    "PLACEHOLDER: Shukran, Adam!"
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "events": [
-        {
-          "id": "pond",
-          "x": 1,
-          "y": 4,
-          "w": 5,
+          "x": 4,
+          "y": 6,
+          "w": 2,
           "h": 1,
-          "script": [
+          "to": "ara",
+          "at": [
+            3,
+            6
+          ]
+        }
+      ],
+      "props": [
+        {
+          "x": 1,
+          "y": 1,
+          "art": "bed",
+          "h": 2,
+          "talk": [
             {
-              "emote": "player",
-              "icon": "?"
+              "say": [
+                "(Five more minutes...)"
+              ],
+              "who": "player"
             },
             {
               "say": [
-                "PLACEHOLDER: The fish are swimming in the pond. SubhanAllah."
+                "(No. Mak is already angry.)"
               ],
               "who": "player"
             }
-          ]
-        }
-      ]
-    },
-    "sawah": {
-      "name": "Sawah",
-      "edges": {
-        "up": "kampung",
-        "right": "sungai"
-      },
-      "layout": [
-        "###########=####",
-        "#..........=...#",
-        "#..........=.f.#",
-        "#..........=...#",
-        "#..........=...#",
-        "#..==......=...#",
-        "#===============",
-        "#.....f........#",
-        "################"
-      ],
-      "buildings": [
+          ],
+          "name": "Katil"
+        },
         {
-          "x": 1,
+          "x": 7,
           "y": 1,
-          "w": 6,
-          "h": 4,
-          "art": "house"
+          "art": "table",
+          "talk": [
+            {
+              "if": "nasi",
+              "then": [
+                {
+                  "say": [
+                    "(I already took the nasi lemak.)"
+                  ],
+                  "who": "player"
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "(Empty table.)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ],
+          "name": "Meja"
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "art": "rug",
+          "w": 2,
+          "solid": false
         }
       ],
       "npcs": [
         {
-          "id": "musa",
-          "name": "Uncle Musa",
-          "sprite": "man",
-          "x": 8,
-          "y": 4,
-          "mark": "!star:quiz",
+          "id": "mother",
+          "name": "Mak",
+          "sprite": "mother",
+          "x": 6,
+          "y": 3,
+          "mark": "!nasi",
           "talk": [
             {
-              "if": "star:quiz",
+              "if": "nasi",
               "then": [
                 {
                   "say": [
-                    "You know so much already!"
+                    "Go on, Adi. Uncle Sharvin's stall is on Jalan Ayam Pilah. Down the road, then left."
                   ]
                 }
               ],
               "else": [
                 {
                   "say": [
-                    "PLACEHOLDER: Let's see what you know. Answer my questions!"
+                    "Here. Two bungkus of nasi lemak for Uncle Sharvin's stall.",
+                    "Straight there, okay? No playing first."
                   ]
                 },
                 {
-                  "minigame": "quiz"
-                },
-                {
-                  "star": "quiz"
+                  "set": "nasi"
                 },
                 {
                   "say": [
-                    "PLACEHOLDER: Excellent!"
-                  ]
+                    "(Got: Nasi lemak ×2)"
+                  ],
+                  "who": "player"
                 }
               ]
-            }
-          ]
-        }
-      ]
-    },
-    "sungai": {
-      "name": "Sungai",
-      "edges": {
-        "up": "rumah",
-        "left": "sawah"
-      },
-      "layout": [
-        "###########=####",
-        "#..........=.~~#",
-        "#..f.......=.~~#",
-        "#..........=.~~#",
-        "#....#.....=.~~#",
-        "#..........=.~~#",
-        "============.~~#",
-        "#.....f......~~#",
-        "################"
-      ],
-      "events": [
-        {
-          "id": "river",
-          "x": 12,
-          "y": 1,
-          "w": 1,
-          "h": 7,
-          "script": [
-            {
-              "say": [
-                "PLACEHOLDER: The river marks the edge of the kampung. (Edge-transition test map.)"
-              ],
-              "who": "player"
             }
           ]
         }
@@ -388,47 +212,66 @@
           "y": 9,
           "w": 2,
           "h": 1,
-          "to": "kampung",
+          "to": "masjid_luar",
           "at": [
-            4,
+            7,
             6
           ]
         }
       ],
       "npcs": [
         {
-          "id": "imam",
-          "name": "Pak Imam",
-          "sprite": "man",
+          "id": "ustaz",
+          "name": "Ustaz Airil",
+          "sprite": "ustaz",
           "x": 7,
           "y": 1,
-          "mark": "!star:wudu",
+          "mark": "allStars",
           "talk": [
             {
-              "if": "star:wudu",
+              "if": "boss",
               "then": [
                 {
                   "say": [
-                    "MashaAllah, thank you Adam."
+                    "Go on, Adi. Make things right with Hafiz."
                   ]
                 }
               ],
               "else": [
                 {
-                  "say": [
-                    "PLACEHOLDER: The prayer is soon. Can you show me the steps of wudu in the right order?"
-                  ]
-                },
-                {
-                  "minigame": "wudu"
-                },
-                {
-                  "star": "wudu"
-                },
-                {
-                  "cinematic": "ustaz_calm",
-                  "say": [
-                    "PLACEHOLDER: MashaAllah, Adam! Now you're ready to pray."
+                  "if": "allStars",
+                  "then": [
+                    {
+                      "shake": 250
+                    },
+                    {
+                      "cinematic": "ustaz_scold",
+                      "fx": "shake",
+                      "say": [
+                        "Adi! I taught you this in class.",
+                        "Were you listening, or sleeping? LET ME QUIZ YOU!"
+                      ]
+                    },
+                    {
+                      "minigame": "boss"
+                    },
+                    {
+                      "set": "boss"
+                    },
+                    {
+                      "cinematic": "ustaz_calm",
+                      "say": [
+                        "Alhamdulillah, you remembered!",
+                        "Now do the hard part. Go and make things right with Hafiz."
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": [
+                        "Eh, Adi! You haven't seen the whole kampung yet. Go and look around."
+                      ]
+                    }
                   ]
                 }
               ]
@@ -445,58 +288,1085 @@
           "h": 1,
           "script": [
             {
-              "emote": "imam",
+              "emote": "ustaz",
               "icon": "!"
             },
             {
-              "move": "imam",
-              "to": [
-                7,
-                4
+              "say": [
+                "Assalamualaikum, Adi."
               ],
-              "speed": 180
+              "who": "ustaz"
+            }
+          ]
+        }
+      ]
+    },
+    "kebun": {
+      "name": "Kebun",
+      "edges": {
+        "right": "masjid_luar",
+        "down": "ara"
+      },
+      "layout": [
+        "################",
+        "#..f...........#",
+        "#..............#",
+        "#.........f....#",
+        "#..............#",
+        "#.......=......#",
+        "#===============",
+        "#.......=...f..#",
+        "########=#######"
+      ],
+      "buildings": [
+        {
+          "x": 2,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "art": "wakaf"
+        }
+      ],
+      "props": [
+        {
+          "x": 5,
+          "y": 2,
+          "art": "board2",
+          "talk": [
+            {
+              "if": "star:wakaf",
+              "then": [
+                {
+                  "say": [
+                    "SURAH AL-HUJURAT, VERSE 12",
+                    "Allah tells us not to do ghibah. It is compared to eating the flesh of your dead brother."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "SURAH AL-HUJURAT, VERSE 12",
+                    "Allah tells us not to do ghibah. It is compared to eating the flesh of your dead brother."
+                  ]
+                },
+                {
+                  "star": "wakaf"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ],
+          "name": "Papan tanda wakaf"
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "art": "banana",
+          "h": 2,
+          "talk": [
+            {
+              "say": [
+                "(The bananas aren't ripe yet.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Pokok pisang"
+        },
+        {
+          "x": 12,
+          "y": 1,
+          "art": "coconut",
+          "h": 2,
+          "talk": [
+            {
+              "say": [
+                "(Too high to climb. Mak would kill me.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Pokok kelapa"
+        },
+        {
+          "x": 14,
+          "y": 3,
+          "art": "coconut",
+          "h": 2
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "art": "chicken",
+          "talk": [
+            {
+              "say": [
+                "Petok! Petok!"
+              ]
+            }
+          ],
+          "name": "Ayam"
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "art": "chicken",
+          "talk": [
+            {
+              "say": [
+                "Petok...?"
+              ]
+            }
+          ],
+          "name": "Ayam"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "art": "fence"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "art": "fence"
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "art": "fence"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "art": "fence"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "elder",
+          "name": "Tok Wan",
+          "sprite": "elder",
+          "x": 3,
+          "y": 3,
+          "talk": [
+            {
+              "say": [
+                "Assalamualaikum, Adi. Sit, sit. If you have a question about what you've learnt today, ask Tok Wan."
+              ]
+            },
+            {
+              "ask": true
+            }
+          ]
+        }
+      ]
+    },
+    "masjid_luar": {
+      "name": "Masjid",
+      "edges": {
+        "left": "kebun",
+        "down": "simpang"
+      },
+      "layout": [
+        "################",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "#......==......#",
+        "===============#",
+        "#.......=......#",
+        "########=#######"
+      ],
+      "buildings": [
+        {
+          "x": 5,
+          "y": 1,
+          "w": 6,
+          "h": 4,
+          "art": "masjid",
+          "door": {
+            "x": 7,
+            "y": 5,
+            "w": 2,
+            "to": "masjid",
+            "at": [
+              6,
+              8
+            ]
+          }
+        }
+      ],
+      "props": [
+        {
+          "x": 11,
+          "y": 4,
+          "art": "board",
+          "talk": [
+            {
+              "if": "star:surau",
+              "then": [
+                {
+                  "say": [
+                    "JAGA LIDAH (GUARD YOUR TONGUE)",
+                    "Ghibah: saying something about a person that they would dislike, even if it's true.",
+                    "Fitnah: saying something about them that is not true.",
+                    "(Sahih Muslim 2589)"
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "JAGA LIDAH (GUARD YOUR TONGUE)",
+                    "Ghibah: saying something about a person that they would dislike, even if it's true.",
+                    "Fitnah: saying something about them that is not true.",
+                    "(Sahih Muslim 2589)"
+                  ]
+                },
+                {
+                  "star": "surau"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ],
+          "name": "Papan notis surau"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "art": "lamp",
+          "h": 2
+        },
+        {
+          "x": 13,
+          "y": 3,
+          "art": "lamp",
+          "h": 2
+        },
+        {
+          "x": 12,
+          "y": 2,
+          "art": "bench",
+          "talk": [
+            {
+              "say": [
+                "(A bench for the uncles after Subuh.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Bangku"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "art": "bike",
+          "talk": [
+            {
+              "say": [
+                "(Someone's bike. Not Hafiz's, no basket.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Basikal"
+        }
+      ]
+    },
+    "ara": {
+      "name": "Jalan Ara Berjaya",
+      "edges": {
+        "up": "kebun",
+        "right": "simpang",
+        "down": "ayam"
+      },
+      "layout": [
+        "########=#######",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "#..==...=..==..#",
+        "#===============",
+        "#.......=......#",
+        "########=#######"
+      ],
+      "buildings": [
+        {
+          "x": 1,
+          "y": 1,
+          "w": 6,
+          "h": 4,
+          "art": "house",
+          "door": {
+            "x": 3,
+            "y": 5,
+            "w": 2,
+            "to": "bilik",
+            "at": [
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "x": 9,
+          "y": 1,
+          "w": 6,
+          "h": 4,
+          "art": "house2"
+        }
+      ],
+      "props": [
+        {
+          "x": 1,
+          "y": 7,
+          "art": "clothesline",
+          "w": 2,
+          "talk": [
+            {
+              "say": [
+                "(Mak's laundry. Better not touch it.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Ampaian"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "art": "mailbox",
+          "talk": [
+            {
+              "say": [
+                "(No letters today.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Peti surat"
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "art": "cat",
+          "talk": [
+            {
+              "say": [
+                "Meow."
+              ]
             },
             {
               "say": [
-                "Assalamualaikum, Adam! Welcome to the masjid."
+                "(The cat stretches in the sun.)"
               ],
-              "who": "imam"
+              "who": "player"
+            }
+          ],
+          "name": "Kucing"
+        },
+        {
+          "x": 14,
+          "y": 7,
+          "art": "motor",
+          "talk": [
+            {
+              "say": [
+                "(Nana's abah's motorbike.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Motosikal"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "nana",
+          "name": "Nana",
+          "sprite": "nana",
+          "x": 13,
+          "y": 5,
+          "mark": "!star:duel",
+          "talk": [
+            {
+              "if": "star:duel",
+              "then": [
+                {
+                  "say": [
+                    "Rematch later! Go, your nasi lemak is getting cold."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "Adi! You're finally awake.",
+                    "I challenge you to a DUEL! Answer my questions!"
+                  ]
+                },
+                {
+                  "minigame": "duel"
+                },
+                {
+                  "star": "duel"
+                },
+                {
+                  "say": [
+                    "Hmph. Not bad. Everyone's talking about Hafiz today, you know. Look around the kampung."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "simpang": {
+      "name": "Simpang",
+      "edges": {
+        "up": "masjid_luar",
+        "left": "ara",
+        "down": "padang"
+      },
+      "layout": [
+        "########=#######",
+        "#.......=..~~~.#",
+        "#.......=..~~~.#",
+        "#.f.....=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "=========......#",
+        "#.......=...f..#",
+        "########=#######"
+      ],
+      "props": [
+        {
+          "x": 9,
+          "y": 5,
+          "art": "sign",
+          "talk": [
+            {
+              "say": [
+                "↑ Masjid     ← Jalan Ara Berjaya     ↓ Padang & Sekolah"
+              ]
+            }
+          ],
+          "name": "Papan tanda"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "art": "coconut",
+          "h": 2
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "art": "banana",
+          "h": 2
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "art": "coconut",
+          "h": 2
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "art": "cat",
+          "talk": [
+            {
+              "say": [
+                "(A cat staring at the fish in the pond.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Kucing"
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "art": "bench",
+          "talk": [
+            {
+              "say": [
+                "(Nobody's here. Everyone is at the warung.)"
+              ],
+              "who": "player"
+            }
+          ],
+          "name": "Bangku"
+        }
+      ]
+    },
+    "ayam": {
+      "name": "Jalan Ayam Pilah",
+      "edges": {
+        "up": "ara",
+        "right": "padang"
+      },
+      "layout": [
+        "########=#######",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "#===============",
+        "#.......=...f..#",
+        "################"
+      ],
+      "buildings": [
+        {
+          "x": 2,
+          "y": 2,
+          "w": 3,
+          "h": 2,
+          "art": "warung"
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "w": 4,
+          "h": 3,
+          "art": "kedai"
+        }
+      ],
+      "props": [
+        {
+          "x": 14,
+          "y": 4,
+          "art": "board2",
+          "talk": [
+            {
+              "if": "star:kedai",
+              "then": [
+                {
+                  "say": [
+                    "SEMBANG BOLEH, MENGUMPAT JANGAN!",
+                    "\"I didn't say his name\" is not an excuse. If people know who you mean, it can still hurt him."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "SEMBANG BOLEH, MENGUMPAT JANGAN!",
+                    "\"I didn't say his name\" is not an excuse. If people know who you mean, it can still hurt him."
+                  ]
+                },
+                {
+                  "star": "kedai"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ],
+          "name": "Papan Kedai Pak Mat"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "art": "bike",
+          "talk": [
+            {
+              "if": "star:bike",
+              "then": [
+                {
+                  "say": [
+                    "(Hafiz's bicycle.)",
+                    "(A torchlight and his mother's clinic card are in the basket.)",
+                    "(Why does he need a torchlight?)"
+                  ],
+                  "who": "player"
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "(Hafiz's bicycle.)",
+                    "(A torchlight and his mother's clinic card are in the basket.)",
+                    "(Why does he need a torchlight?)"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "star": "bike"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ],
+          "name": "Basikal Hafiz"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "art": "bench"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "art": "chicken",
+          "talk": [
+            {
+              "say": [
+                "Petok!"
+              ]
+            }
+          ],
+          "name": "Ayam"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "sharvin",
+          "name": "Uncle Sharvin",
+          "sprite": "sharvin",
+          "x": 5,
+          "y": 3,
+          "mark": "nasi",
+          "talk": [
+            {
+              "if": "nasi",
+              "then": [
+                {
+                  "say": [
+                    "Ah, Adi! The nasi lemak! Your mak's sambal is the best in the kampung.",
+                    "Thank you, ah. Tell her I said terima kasih."
+                  ]
+                },
+                {
+                  "unset": "nasi"
+                },
+                {
+                  "set": "delivered"
+                }
+              ],
+              "else": [
+                {
+                  "if": "delivered",
+                  "then": [
+                    {
+                      "say": [
+                        "Busy morning! Everyone sits here and talks and talks."
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": [
+                        "Morning, Adi! Where's your mak's nasi lemak today?"
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
         {
-          "id": "rug",
+          "id": "kiah",
+          "name": "Mak Cik Kiah",
+          "sprite": "makcik",
           "x": 2,
-          "y": 2,
-          "w": 10,
-          "h": 3,
-          "if": "!star:wudu",
-          "script": [
+          "y": 5,
+          "talk": [
             {
-              "shake": 250
-            },
-            {
-              "cinematic": "ustaz_scold",
-              "who": "imam",
-              "fx": "shake",
-              "say": [
-                "ADAM! Wait wait wait!",
-                "PLACEHOLDER: You haven't taken your wudu yet! We keep the prayer area clean."
+              "if": "star:kiah",
+              "then": [
+                {
+                  "say": [
+                    "Has anyone asked Hafiz how he is?"
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "Adi! Come. Why the long face?"
+                  ]
+                },
+                {
+                  "say": [
+                    "Everyone's talking about Hafiz."
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "When people gossip here, I change the topic. \"Nak tambah kuih?\""
+                  ]
+                },
+                {
+                  "say": [
+                    "Haha, does that work?"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "Every time! And if I have nothing good to say, I stay silent.",
+                    "But has anyone asked Hafiz how he is?"
+                  ]
+                },
+                {
+                  "star": "kiah"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "pakmat",
+          "name": "Pak Mat",
+          "sprite": "pakmat",
+          "x": 12,
+          "y": 4,
+          "talk": [
             {
-              "move": "player",
-              "to": [
-                6,
-                6
+              "if": "star:pakmat",
+              "then": [
+                {
+                  "say": [
+                    "Remember: check the news first."
+                  ]
+                }
               ],
-              "speed": 120
-            },
+              "else": [
+                {
+                  "say": [
+                    "Last week someone said the bridge had collapsed. The whole kampung panicked!"
+                  ]
+                },
+                {
+                  "say": [
+                    "Was it true?"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "Tak pun! Nobody checked. When you hear news, check if it's true first.",
+                    "Then someone told Pak Long that Pak Su hates him, and told Pak Su the same thing."
+                  ]
+                },
+                {
+                  "say": [
+                    "Why would anyone do that?"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "To make them fight. That's called namimah."
+                  ]
+                },
+                {
+                  "star": "pakmat"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hafiz",
+          "name": "Hafiz",
+          "sprite": "hafiz",
+          "x": 7,
+          "y": 4,
+          "mark": "boss",
+          "talk": [
+            {
+              "if": "boss",
+              "then": [
+                {
+                  "say": [
+                    "Hafiz... I'm sorry. I listened to what everyone said about you, and I didn't ask you first."
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "...Thanks, Adi. Nobody asked me before."
+                  ]
+                },
+                {
+                  "say": [
+                    "Want me to help carry your mum's medicine tonight?"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "Okay. Thank you."
+                  ]
+                },
+                {
+                  "fade": "out"
+                },
+                {
+                  "banner": "End of Act 1",
+                  "sub": "Jaga lidah. Ask before you judge."
+                },
+                {
+                  "fade": "in"
+                }
+              ],
+              "else": [
+                {
+                  "if": "star:bike",
+                  "then": [
+                    {
+                      "if": "star:hafiz",
+                      "then": [
+                        {
+                          "say": [
+                            "I know what everyone says about me."
+                          ]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "say": [
+                            "Hafiz, are you okay?"
+                          ],
+                          "who": "player"
+                        },
+                        {
+                          "say": [
+                            "My mum is sick. At night I use the torchlight to fetch her water and medicine.",
+                            "So I fall asleep in class. I know what everyone says about me."
+                          ]
+                        },
+                        {
+                          "star": "hafiz"
+                        },
+                        {
+                          "say": [
+                            "(Clue noted ★)"
+                          ],
+                          "who": "player"
+                        }
+                      ]
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": [
+                        "...",
+                        "(Hafiz looks tired. He doesn't want to talk.)"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "padang": {
+      "name": "Padang & Sekolah",
+      "edges": {
+        "up": "simpang",
+        "left": "ayam"
+      },
+      "layout": [
+        "########=#######",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "#.......=......#",
+        "=========......#",
+        "#~~~.........f.#",
+        "################"
+      ],
+      "buildings": [
+        {
+          "x": 1,
+          "y": 1,
+          "w": 6,
+          "h": 4,
+          "art": "padang",
+          "solid": false
+        },
+        {
+          "x": 10,
+          "y": 1,
+          "w": 5,
+          "h": 4,
+          "art": "sekolah"
+        }
+      ],
+      "props": [
+        {
+          "x": 9,
+          "y": 5,
+          "art": "board",
+          "talk": [
+            {
+              "if": "star:school",
+              "then": [
+                {
+                  "say": [
+                    "WORRIED ABOUT A FRIEND?",
+                    "Telling someone who can help is different from gossip. Talk to a teacher you trust."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "WORRIED ABOUT A FRIEND?",
+                    "Telling someone who can help is different from gossip. Talk to a teacher you trust."
+                  ]
+                },
+                {
+                  "star": "school"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
+            }
+          ],
+          "name": "Notis pagar sekolah"
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "art": "fence"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "art": "fence"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "art": "fence"
+        },
+        {
+          "x": 14,
+          "y": 6,
+          "art": "fence"
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "art": "bench",
+          "talk": [
             {
               "say": [
-                "PLACEHOLDER: Come, I'll show you how. Talk to me."
+                "(The football field. Nobody's playing yet.)"
               ],
-              "who": "imam"
+              "who": "player"
+            }
+          ],
+          "name": "Bangku"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "amir",
+          "name": "Amir",
+          "sprite": "amir",
+          "x": 4,
+          "y": 7,
+          "talk": [
+            {
+              "if": "star:amir",
+              "then": [
+                {
+                  "say": [
+                    "A secret is an amanah."
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": [
+                    "Last year my best friend told me a secret. I told the whole kampung."
+                  ]
+                },
+                {
+                  "say": [
+                    "What did you do after that?"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "I asked Allah for forgiveness first. Then I said sorry to him.",
+                    "A secret is an amanah. I should have kept it."
+                  ]
+                },
+                {
+                  "say": [
+                    "So why are you talking about Hafiz?"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "say": [
+                    "...Oh."
+                  ]
+                },
+                {
+                  "star": "amir"
+                },
+                {
+                  "say": [
+                    "(Clue noted ★)"
+                  ],
+                  "who": "player"
+                }
+              ]
             }
           ]
         }
@@ -504,75 +1374,102 @@
     }
   },
   "minigames": {
-    "wudu": {
-      "type": "order",
-      "title": "PLACEHOLDER: Steps of wudu",
-      "prompt": "Tap the steps in the right order.",
-      "items": [
-        "Make the intention and say Bismillah",
-        "Wash both hands",
-        "Rinse the mouth",
-        "Rinse the nose",
-        "Wash the face",
-        "Wash the arms up to the elbows",
-        "Wipe the head",
-        "Wash the feet up to the ankles"
-      ],
-      "source": "PLACEHOLDER: Surah Al-Ma'idah 5:6",
-      "success": "PLACEHOLDER: That's the order of wudu!"
-    },
-    "letters": {
-      "type": "match",
-      "title": "PLACEHOLDER: Arabic letters",
-      "prompt": "Match each letter to its name.",
-      "pairs": [
-        [
-          "ا",
-          "Alif"
-        ],
-        [
-          "ب",
-          "Ba"
-        ],
-        [
-          "ت",
-          "Ta"
-        ],
-        [
-          "ث",
-          "Tha"
-        ]
-      ],
-      "source": "PLACEHOLDER: Iqra book 1",
-      "success": "PLACEHOLDER: You know your first letters!"
-    },
-    "quiz": {
+    "duel": {
       "type": "quiz",
-      "title": "PLACEHOLDER: Quiz",
+      "title": "Nana's Duel (tutorial)",
+      "wrong": "Hah! Wrong! Try again.",
       "questions": [
         {
-          "q": "PLACEHOLDER: How many daily prayers are there?",
+          "q": "DRAFT: Which key do you press to talk to people and read signs?",
           "choices": [
-            "3",
-            "5",
-            "7"
-          ],
-          "answer": 1,
-          "explain": "PLACEHOLDER: There are five daily prayers."
-        },
-        {
-          "q": "PLACEHOLDER: Second question?",
-          "choices": [
-            "A",
-            "B",
-            "C"
+            "Space or E",
+            "Q",
+            "Shift"
           ],
           "answer": 0,
-          "explain": "PLACEHOLDER: why A is right."
+          "explain": "Space or E. Look for the ▼ above things."
+        },
+        {
+          "q": "DRAFT: Where can you learn new things in the kampung?",
+          "choices": [
+            "Signs and boards, and by talking to people",
+            "Nowhere",
+            "Only at school"
+          ],
+          "answer": 0,
+          "explain": "Read every board and talk to everyone!"
         }
       ],
-      "source": "PLACEHOLDER: source for the quiz",
-      "success": "PLACEHOLDER: Great job!"
+      "source": "DRAFT tutorial: content team to replace",
+      "success": "Okay okay, you win this time."
+    },
+    "boss": {
+      "type": "quiz",
+      "title": "Ustaz Airil's Quiz",
+      "wrong": "Aduh, that's not right! Go back and look for it.",
+      "questions": [
+        {
+          "q": "What is ghibah?",
+          "choices": [
+            "Saying something true about a person that they would dislike",
+            "Saying something untrue about a person",
+            "Telling a teacher you are worried about a friend"
+          ],
+          "answer": 0,
+          "explain": "Betul! So you were listening! Even if it's true, it's still ghibah."
+        },
+        {
+          "q": "What is fitnah?",
+          "choices": [
+            "Keeping a secret",
+            "Saying something about a person that is not true",
+            "Changing the topic"
+          ],
+          "answer": 1,
+          "explain": "Betul! So you were listening!"
+        },
+        {
+          "q": "Someone tells Pak Long that Pak Su hates him, to make them fight. What is that called?",
+          "choices": [
+            "Amanah",
+            "Namimah",
+            "Sabar"
+          ],
+          "answer": 1,
+          "explain": "Betul! That's namimah."
+        },
+        {
+          "q": "Surah Al-Hujurat, verse 12 compares ghibah to...",
+          "choices": [
+            "Eating the flesh of your dead brother",
+            "Breaking a promise",
+            "Being late for school"
+          ],
+          "answer": 0,
+          "explain": "Betul! Allah tells us not to do ghibah."
+        },
+        {
+          "q": "Your friend tells you a secret. A secret is an...",
+          "choices": [
+            "Amanah",
+            "Ghibah",
+            "Fitnah"
+          ],
+          "answer": 0,
+          "explain": "Betul! Keep it."
+        },
+        {
+          "q": "You are worried about a friend. Is telling a teacher you trust gossip?",
+          "choices": [
+            "Yes, it's always gossip",
+            "No, telling someone who can help is different"
+          ],
+          "answer": 1,
+          "explain": "Betul! That's asking for help, not gossip."
+        }
+      ],
+      "source": "Sahih Muslim 2589; Surah Al-Hujurat 49:12 (content team draft)",
+      "success": "Alhamdulillah, you remembered!"
     }
   },
   "cinematics": {

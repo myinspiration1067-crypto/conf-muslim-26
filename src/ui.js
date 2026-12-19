@@ -111,7 +111,7 @@ function quiz(g) {
             b.classList.add('good'); grid.querySelectorAll('.btn').forEach((x) => (x.disabled = true));
             status.textContent = q.explain || 'Correct!';
             setTimeout(() => { qi += 1; qi < g.questions.length ? ask() : finish(box, g, resolve); }, 1400);
-          } else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); status.textContent = 'Not quite, try again.'; }
+          } else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); status.textContent = g.wrong || 'Not quite, try again.'; }
         };
         grid.append(b);
       });

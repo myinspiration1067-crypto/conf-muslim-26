@@ -17,10 +17,16 @@ const TILES = {
   W: { art: 'wall', solid: true },
   c: { art: 'carpet' },
   M: { art: 'mihrab', solid: true },
+  x: { art: 'fence', under: 'grass', solid: true, depth: true },
+  w: { art: 'window', solid: true },
   ' ': { solid: true },
 };
 const ART = ['player', 'elder', 'girl', 'man', 'grass', 'path', 'tree', 'house', 'masjid', 'water', 'flower', 'floor', 'wall', 'carpet', 'mihrab'];
-const CHARS = ['player', 'elder', 'girl', 'man'];
+// Everything a map names (buildings, props, NPC sprites) is loaded automatically: drop the PNG in public/assets and use its name.
+const maps = Object.values(content.maps);
+for (const m of maps) for (const o of [...(m.buildings || []), ...(m.props || [])]) if (o.art && !ART.includes(o.art)) ART.push(o.art);
+ART.push('fence', 'window');
+const CHARS = [...new Set(['player', 'elder', 'girl', 'man', ...maps.flatMap((m) => (m.npcs || []).map((n) => n.sprite || 'man'))])];
 const totalStars = content.totalStars ?? Object.keys(content.minigames).length;
 
 class World extends Phaser.Scene {
@@ -61,10 +67,18 @@ class World extends Phaser.Scene {
     // Buildings: whole sprites, solid footprint, optional door that leads to another map.
     this.exits = [...(m.exits || [])];
     for (const b of m.buildings || []) {
-      if (tex(b.art)) this.add.image((b.x + b.w / 2) * T, (b.y + b.h / 2) * T, b.art).setDisplaySize(b.w * T, b.h * T).setDepth((b.y + b.h) * T);
-      for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) walls.add(this.add.zone(x * T + T / 2, y * T + T / 2, T, T));
+      if (tex(b.art)) this.add.image((b.x + b.w / 2) * T, (b.y + b.h / 2) * T, b.art).setDisplaySize(b.w * T, b.h * T).setDepth(b.solid === false ? 1 : (b.y + b.h) * T);
+      if (b.solid !== false) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) walls.add(this.add.zone(x * T + T / 2, y * T + T / 2, T, T));
       if (b.door) this.exits.push({ x: b.door.x, y: b.door.y, w: b.door.w || 1, h: 1, to: b.door.to, at: b.door.at });
     }
+
+    // Props: decorations and things to inspect. { x, y, art, w, h, solid, name, talk: [script] }. Only the bottom row blocks walking.
+    this.props = (m.props || []).map((o) => {
+      const w = o.w || 1, h = o.h || 1, cx = (o.x + w / 2) * T, by = (o.y + h) * T;
+      const img = tex(o.art) ? this.add.image(cx, by, o.art).setOrigin(0.5, 1).setDisplaySize(w * T, h * T).setDepth(by - 2) : null;
+      if (o.solid !== false) for (let x = o.x; x < o.x + w; x++) walls.add(this.add.zone(x * T + T / 2, by - T / 2, T, T * 0.6));
+      return { ...o, sprite: { x: cx, y: by - T / 2, visible: !!o.talk }, img };
+    });
 
     // NPCs on this map
     this.npcs = (m.npcs || []).map((n) => {
@@ -104,6 +118,8 @@ class World extends Phaser.Scene {
     cam.setZoom(zoom).setBounds(bx, by, Math.max(W * T, vw), Math.max(H * T, vh));
     cam.startFollow(this.player, true, 0.15, 0.15);
 
+    this.hint = this.add.text(0, 0, '▼', { fontFamily: 'Courier New', fontSize: '14px', color: '#fff', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9600).setVisible(false);
+    this.tweens.add({ targets: this.hint, alpha: 0.4, yoyo: true, repeat: -1, duration: 450 });
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT', false);
     this.exitArmed = false;
     this.hud();
@@ -178,8 +194,8 @@ class World extends Phaser.Scene {
 
   nearest() {
     let best = null, bd = T * 1.6;
-    for (const n of this.npcs) {
-      if (!n.sprite.visible) continue;
+    for (const n of [...this.npcs, ...this.props]) {
+      if (!n.sprite.visible || (n.if && !has(n.if, totalStars))) continue;
       const d = Phaser.Math.Distance.Between(this.player.x, this.player.y, n.sprite.x, n.sprite.y);
       if (d < bd) { bd = d; best = n; }
     }
@@ -189,6 +205,7 @@ class World extends Phaser.Scene {
   interact() {
     if (state.busy || isOpen()) return;
     const n = this.nearest(); if (!n) return;
+    if (!n.zone) { run(this, n.talk, { npc: n.id, name: n.name }); return; } // a prop
     const dx = n.sprite.x - this.player.x; if (Math.abs(dx) > 4) this.player.setFlipX(dx < 0);
     const ddx = this.player.x - n.sprite.x, ddy = this.player.y - n.sprite.y;
     n.sprite.lastDir = Math.abs(ddx) > Math.abs(ddy) ? 'side' : ddy < 0 ? 'up' : 'down'; n.sprite.setFlipX(ddx < 0); this.stand(n.sprite);
@@ -198,7 +215,7 @@ class World extends Phaser.Scene {
   tileOfPlayer() { return [Math.floor(this.player.x / T), Math.floor((this.player.y + 6) / T)]; }
 
   update() {
-    if (state.busy) { this.player.body.setVelocity(0, 0); if (!this.player.scripted) this.stand(this.player); return; }
+    if (state.busy) { this.hint?.setVisible(false); this.player.body.setVelocity(0, 0); if (!this.player.scripted) this.stand(this.player); return; }
     const k = this.keys, t = touch, v = 140;
     const dx = (k.LEFT.isDown || k.A.isDown || t.left ? -1 : 0) + (k.RIGHT.isDown || k.D.isDown || t.right ? 1 : 0);
     const dy = (k.UP.isDown || k.W.isDown || t.up ? -1 : 0) + (k.DOWN.isDown || k.S.isDown || t.down ? 1 : 0);
@@ -207,6 +224,9 @@ class World extends Phaser.Scene {
     if (dx) this.player.setFlipX(dx < 0);
     if (dx || dy) this.animate(this.player, dx ? 'side' : dy < 0 ? 'up' : 'down'); else this.stand(this.player);
     this.player.setDepth(this.player.y);
+    const near = this.nearest();
+    this.hint.setVisible(!!near && !state.busy);
+    if (near) this.hint.setPosition(near.sprite.x, near.sprite.y - T * (near.zone ? 1.25 : (near.h || 1) * 0.9 + 0.2));
 
     // Edge transitions: keep the cross-axis position, arrive on the matching edge of the neighbour.
     const e = this.map.edges || {}, p = this.player;

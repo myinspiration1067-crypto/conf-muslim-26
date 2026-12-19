@@ -51,7 +51,7 @@ async function exec(sceneRef, steps, ctx) {
 async function step(S, st, ctx) {
   const sc = S();
   const total = sc.totalStars;
-  const nameOf = (id) => (id === 'player' ? sc.content.player.name : sc.npcById(id)?.name ?? id);
+  const nameOf = (id) => (id === 'player' ? sc.content.player.name : sc.npcById(id)?.name ?? (id === ctx.npc ? ctx.name : null) ?? '');
 
   if (st.cinematic) return cinematic(sc.content.cinematics[st.cinematic], nameOf(st.who ?? ctx.npc ?? ''), st.say || [], st.fx);
   if (st.say) return say(nameOf(st.who ?? ctx.npc ?? ''), st.say);
