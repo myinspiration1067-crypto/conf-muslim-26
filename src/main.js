@@ -26,7 +26,9 @@ const ART = ['player', 'elder', 'girl', 'man', 'grass', 'path', 'tree', 'house',
 const maps = Object.values(content.maps);
 for (const m of maps) for (const o of [...(m.buildings || []), ...(m.props || [])]) if (o.art && !ART.includes(o.art)) ART.push(o.art);
 ART.push('fence', 'window');
-const CHARS = [...new Set(['player', 'elder', 'girl', 'man', ...maps.flatMap((m) => (m.npcs || []).map((n) => n.sprite || 'man'))])];
+const CHARS = [...new Set(['player', content.player.sprite || 'player', 'elder', 'girl', 'man', ...maps.flatMap((m) => (m.npcs || []).map((n) => n.sprite || 'man'))])];
+const SIZES = content.sprites || {};
+const sizeOf = (k) => SIZES[k] || { w: 16, h: 16 };
 const totalStars = content.totalStars ?? Object.keys(content.minigames).length;
 
 class World extends Phaser.Scene {
@@ -43,7 +45,7 @@ class World extends Phaser.Scene {
   preload() {
     this.load.on('loaderror', () => {});
     for (const k of ART) if (!this.textures.exists(k)) this.load.image(k, `assets/${k}.png`);
-    for (const k of CHARS) if (!this.textures.exists(`${k}-walk`)) this.load.spritesheet(`${k}-walk`, `assets/${k}-walk.png`, { frameWidth: 16, frameHeight: 16 });
+    for (const k of CHARS) if (!this.textures.exists(`${k}-walk`)) this.load.spritesheet(`${k}-walk`, `assets/${k}-walk.png`, { frameWidth: sizeOf(k).w, frameHeight: sizeOf(k).h });
   }
 
   create() {
@@ -85,24 +87,27 @@ class World extends Phaser.Scene {
       const [nx, ny] = state.npcPos[n.id] || [n.x, n.y];
       const px = nx * T + T / 2, py = ny * T + T / 2;
       const key = n.sprite || 'man';
-      const sprite = tex(`${key}-walk`) ? this.add.sprite(px, py, `${key}-walk`, 0).setDisplaySize(T, T) : tex(key) ? this.add.image(px, py, key).setDisplaySize(T, T) : this.add.rectangle(px, py, T * 0.7, T * 0.85, 0xffffff);
+      const sprite = tex(`${key}-walk`) ? this.add.sprite(px, py, `${key}-walk`, 0) : tex(key) ? this.add.image(px, py, key).setDisplaySize(T, T) : this.add.rectangle(px, py, T * 0.7, T * 0.85, 0xffffff);
       sprite.charKey = key;
+      const head = sprite.anims ? this.fitChar(sprite, key) : T * 0.5; const lo = head + 6, mo = head + 20;
       sprite.setDepth(py);
       const zone = this.add.zone(px, py, T * 0.8, T * 0.8); walls.add(zone);
-      const label = this.add.text(px, py - T * 0.75, n.name, { fontFamily: 'Courier New', fontSize: '11px', color: '#fff', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9000);
-      const markText = this.add.text(px, py - T * 1.2, '!', { fontFamily: 'Courier New', fontSize: '16px', color: '#f4d35e', stroke: '#000', strokeThickness: 3, fontStyle: 'bold' }).setOrigin(0.5).setDepth(9000);
+      const label = this.add.text(px, py - lo, n.name, { fontFamily: 'Courier New', fontSize: '11px', color: '#fff', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9000);
+      const markText = this.add.text(px, py - mo, '!', { fontFamily: 'Courier New', fontSize: '16px', color: '#f4d35e', stroke: '#000', strokeThickness: 3, fontStyle: 'bold' }).setOrigin(0.5).setDepth(9000);
       markText.bob = this.tweens.add({ targets: markText, y: markText.y - 4, yoyo: true, repeat: -1, duration: 500 });
       const hidden = state.hidden.has(n.id) || (n.if && !has(n.if, totalStars));
       if (hidden) { sprite.setVisible(false); label.setVisible(false); markText.setVisible(false); zone.body.enable = false; }
-      return { ...n, sprite, zone, label, markText };
+      return { ...n, sprite, zone, label, markText, lo, mo };
     });
     this.refreshMarks();
 
     // Player
     const [sx, sy] = this.spawn;
-    this.player = this.physics.add.sprite(sx * T + T / 2, sy * T + T / 2, tex('player-walk') ? 'player-walk' : 'player', 0).setDisplaySize(T, T);
-    this.player.charKey = 'player'; this.facing = 'down';
-    this.player.body.setSize(10, 7).setOffset(3, 9);
+    const pk = content.player.sprite || 'player';
+    this.player = this.physics.add.sprite(sx * T + T / 2, sy * T + T / 2, tex(`${pk}-walk`) ? `${pk}-walk` : 'player', 0);
+    this.player.charKey = pk; this.facing = 'down';
+    this.playerHead = this.fitChar(this.player, pk);
+    { const { w, h } = sizeOf(pk); if (w === 16 && h === 16) this.player.body.setSize(10, 7).setOffset(3, 9); else this.player.body.setSize(w * 0.5, h * 0.16).setOffset(w * 0.25, h * 0.84); }
     this.player.body.setCollideWorldBounds(true);
     this.physics.add.collider(this.player, walls);
     this.physics.world.setBounds(0, 0, W * T, H * T);
@@ -127,6 +132,15 @@ class World extends Phaser.Scene {
 
     if (m.onEnter) run(this, m.onEnter);
     if (!World.started) { World.started = true; if (content.start.script) run(this, content.start.script); }
+  }
+
+  // Size a character so its feet sit at the bottom of its tile. Returns how high above y the head is.
+  fitChar(s, key) {
+    const { w, h } = sizeOf(key);
+    if (w === 16 && h === 16) { s.setDisplaySize(T, T); return T * 0.5; }
+    const k = T / 28; s.setDisplaySize(w * k * 1.15, h * k * 1.15);
+    s.setOrigin(0.5, 1 - (T / 2) / s.displayHeight);
+    return s.displayHeight - T / 2;
   }
 
   hud() {
@@ -157,7 +171,7 @@ class World extends Phaser.Scene {
       this.animate(s, prop === 'x' ? 'side' : to < from ? 'up' : 'down');
       this.tweens.add({
         targets: s, [prop]: to, duration: dist * speed,
-        onUpdate: () => { s.setDepth(s.y); if (t.isPlayer) s.body.reset(s.x, s.y); else { t.label.setPosition(s.x, s.y - T * 0.75); t.markText.setPosition(s.x, s.y - T * 1.2); } },
+        onUpdate: () => { s.setDepth(s.y); if (t.isPlayer) s.body.reset(s.x, s.y); else { t.label.setPosition(s.x, s.y - t.lo); t.markText.setPosition(s.x, s.y - t.mo); } },
         onComplete: resolve,
       });
     });
@@ -166,7 +180,7 @@ class World extends Phaser.Scene {
     s.scripted = false; this.stand(s);
     if (!t.isPlayer) {
       t.zone.setPosition(s.x, s.y); t.zone.body.updateFromGameObject(); state.npcPos[id] = [tx, ty];
-      t.markText.setPosition(s.x, s.y - T * 1.2);
+      t.markText.setPosition(s.x, s.y - t.mo);
       t.markText.bob = this.tweens.add({ targets: t.markText, y: t.markText.y - 4, yoyo: true, repeat: -1, duration: 500 });
     }
   }
@@ -178,7 +192,7 @@ class World extends Phaser.Scene {
 
   emote(id, icon) {
     const t = this.target(id); if (!t) return;
-    const b = this.add.text(t.sprite.x, t.sprite.y - T, icon, { fontFamily: 'Courier New', fontSize: '18px', color: '#000', backgroundColor: '#fff', padding: { x: 5, y: 1 }, fontStyle: 'bold' })
+    const b = this.add.text(t.sprite.x, t.sprite.y - (t.isPlayer ? this.playerHead : t.lo ?? T) - 4, icon, { fontFamily: 'Courier New', fontSize: '18px', color: '#000', backgroundColor: '#fff', padding: { x: 5, y: 1 }, fontStyle: 'bold' })
       .setOrigin(0.5).setDepth(9500).setScale(0);
     this.tweens.add({ targets: b, scale: 1, y: b.y - 8, duration: 180, ease: 'Back.out' });
     return new Promise((r) => setTimeout(() => { b.destroy(); r(); }, 900));
@@ -226,7 +240,7 @@ class World extends Phaser.Scene {
     this.player.setDepth(this.player.y);
     const near = this.nearest();
     this.hint.setVisible(!!near && !state.busy);
-    if (near) this.hint.setPosition(near.sprite.x, near.sprite.y - T * (near.zone ? 1.25 : (near.h || 1) * 0.9 + 0.2));
+    if (near) this.hint.setPosition(near.sprite.x, near.sprite.y - (near.zone ? near.mo + 2 : T * ((near.h || 1) * 0.9 + 0.2)));
 
     // Edge transitions: keep the cross-axis position, arrive on the matching edge of the neighbour.
     const e = this.map.edges || {}, p = this.player;

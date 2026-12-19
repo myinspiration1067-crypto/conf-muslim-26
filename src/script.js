@@ -7,6 +7,7 @@
 //   { "if": "flag", "then": [...], "else": [...] }   flags: any set flag, "allStars", "star:<id>"
 //   { "goto": "mapId", "at": [x, y] }    change map (fades automatically)
 //   { "move": "npcId" | "player", "to": [x, y], "speed": 220 }   walk (ms per tile), x first then y
+//   { "minigame": "id", "then": [...], "else": [...] }   branch on pass / fail (quiz with leaveOnWrong fails on a wrong answer)
 //   { "face": "npcId", "dir": "left" | "right" }
 //   { "emote": "npcId" | "player", "icon": "!" }   pop-up bubble over a head
 //   { "camera": [x, y] } / { "camera": "player" }   pan the camera
@@ -51,11 +52,15 @@ async function exec(sceneRef, steps, ctx) {
 async function step(S, st, ctx) {
   const sc = S();
   const total = sc.totalStars;
-  const nameOf = (id) => (id === 'player' ? sc.content.player.name : sc.npcById(id)?.name ?? (id === ctx.npc ? ctx.name : null) ?? '');
+  const nameOf = (id) => (id === 'player' ? sc.content.player.name : sc.npcById(id)?.name ?? (id === ctx.npc ? ctx.name : null) ?? id ?? '');
 
   if (st.cinematic) return cinematic(sc.content.cinematics[st.cinematic], nameOf(st.who ?? ctx.npc ?? ''), st.say || [], st.fx);
   if (st.say) return say(nameOf(st.who ?? ctx.npc ?? ''), st.say);
-  if (st.minigame) return minigame(sc.content.minigames[st.minigame]);
+  if (st.minigame) {  // optional then/else branch on pass/fail
+    const ok = await minigame(sc.content.minigames[st.minigame]);
+    for (const s of (ok === false ? st.else : st.then) || []) await step(S, s, ctx);
+    return;
+  }
   if (st.star) { state.stars.add(st.star); sc.hud(); return; }
   if (st.set) { state.flags.add(st.set); return; }
   if (st.unset) { state.flags.delete(st.unset); return; }

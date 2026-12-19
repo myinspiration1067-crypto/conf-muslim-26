@@ -2,9 +2,10 @@
   "_howto": "Engine data. Maps use the tile legend in src/main.js. Scripts use the steps listed at the top of src/script.js. Claude edits this from the content team's ideas.",
   "title": "PLACEHOLDER Game Title",
   "player": {
-    "name": "Adi"
+    "name": "Danial",
+    "sprite": "danial"
   },
-  "totalStars": 9,
+  "totalStars": 8,
   "start": {
     "map": "bilik",
     "at": [
@@ -42,14 +43,14 @@
       },
       {
         "say": [
-          "ADI! Bangun! It's already bright outside!",
-          "Sleeping again after Subuh? How many times Mak has told you?"
+          "Danial! Dah pukul berapa ni? Subuh pun dah lama habis. Asyik tidur je!",
+          "Pergi hantar nasi lemak ni dekat gerai Uncle Sharvin. Jangan berlengah lagi!"
         ],
         "who": "mother"
       },
       {
         "say": [
-          "(Uh oh.)"
+          "Okay, ibu! Saya pergi sekarang."
         ],
         "who": "player"
       },
@@ -59,18 +60,12 @@
           6,
           3
         ]
-      },
-      {
-        "say": [
-          "Come here. I need you to do something."
-        ],
-        "who": "mother"
       }
     ]
   },
   "maps": {
     "bilik": {
-      "name": "Bilik Adi",
+      "name": "Bilik Danial",
       "background": "#1a1410",
       "layout": [
         "WWWwWWWwWW",
@@ -103,13 +98,7 @@
           "talk": [
             {
               "say": [
-                "(Five more minutes...)"
-              ],
-              "who": "player"
-            },
-            {
-              "say": [
-                "(No. Mak is already angry.)"
+                "(Alamak... dah terang. Terlajak tidur lepas Subuh lagi.)"
               ],
               "who": "player"
             }
@@ -126,7 +115,7 @@
               "then": [
                 {
                   "say": [
-                    "(I already took the nasi lemak.)"
+                    "(Dah ambil nasi lemak.)"
                   ],
                   "who": "player"
                 }
@@ -134,14 +123,23 @@
               "else": [
                 {
                   "say": [
-                    "(Empty table.)"
+                    "(Nasi lemak untuk gerai Uncle Sharvin.)"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "set": "nasi"
+                },
+                {
+                  "say": [
+                    "(Dapat: Nasi lemak)"
                   ],
                   "who": "player"
                 }
               ]
             }
           ],
-          "name": "Meja"
+          "name": "Nasi lemak"
         },
         {
           "x": 3,
@@ -154,7 +152,7 @@
       "npcs": [
         {
           "id": "mother",
-          "name": "Mak",
+          "name": "Ibu",
           "sprite": "mother",
           "x": 6,
           "y": 3,
@@ -165,27 +163,44 @@
               "then": [
                 {
                   "say": [
-                    "Go on, Adi. Uncle Sharvin's stall is on Jalan Ayam Pilah. Down the road, then left."
+                    "Apa tunggu lagi? Pergi cepat!"
                   ]
                 }
               ],
               "else": [
                 {
                   "say": [
-                    "Here. Two bungkus of nasi lemak for Uncle Sharvin's stall.",
-                    "Straight there, okay? No playing first."
+                    "Nasi lemak atas meja tu. Ambil, lepas tu pergi!"
                   ]
-                },
-                {
-                  "set": "nasi"
-                },
-                {
-                  "say": [
-                    "(Got: Nasi lemak ×2)"
-                  ],
-                  "who": "player"
                 }
               ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "door",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "if": "!nasi",
+          "once": false,
+          "script": [
+            {
+              "say": [
+                "Danial! Nasi lemak tu jangan lupa!"
+              ],
+              "who": "mother"
+            },
+            {
+              "move": "player",
+              "to": [
+                4,
+                4
+              ],
+              "speed": 120
             }
           ]
         }
@@ -223,9 +238,9 @@
         {
           "id": "ustaz",
           "name": "Ustaz Airil",
-          "sprite": "ustaz",
+          "sprite": "airil",
           "x": 7,
-          "y": 1,
+          "y": 2,
           "mark": "allStars",
           "talk": [
             {
@@ -233,7 +248,7 @@
               "then": [
                 {
                   "say": [
-                    "Go on, Adi. Make things right with Hafiz."
+                    "Go on, Danial. Make things right with Hafiz."
                   ]
                 }
               ],
@@ -242,34 +257,74 @@
                   "if": "allStars",
                   "then": [
                     {
-                      "shake": 250
-                    },
-                    {
-                      "cinematic": "ustaz_scold",
-                      "fx": "shake",
-                      "say": [
-                        "Adi! I taught you this in class.",
-                        "Were you listening, or sleeping? LET ME QUIZ YOU!"
+                      "if": "tried",
+                      "then": [
+                        {
+                          "say": [
+                            "Back already? Let's try that one again."
+                          ]
+                        }
+                      ],
+                      "else": [
+                        {
+                          "shake": 250
+                        },
+                        {
+                          "cinematic": "ustaz_scold",
+                          "fx": "shake",
+                          "say": [
+                            "Danial! I taught you this in class.",
+                            "Were you listening, or sleeping? LET ME QUIZ YOU!"
+                          ]
+                        },
+                        {
+                          "set": "tried"
+                        }
                       ]
                     },
                     {
-                      "minigame": "boss"
-                    },
-                    {
-                      "set": "boss"
-                    },
-                    {
-                      "cinematic": "ustaz_calm",
-                      "say": [
-                        "Alhamdulillah, you remembered!",
-                        "Now do the hard part. Go and make things right with Hafiz."
+                      "minigame": "boss",
+                      "then": [
+                        {
+                          "set": "boss"
+                        },
+                        {
+                          "cinematic": "ustaz_calm",
+                          "say": [
+                            "Alhamdulillah, you remembered!",
+                            "Now do the hard part. Go and make things right with Hafiz."
+                          ]
+                        },
+                        {
+                          "say": [
+                            "(Hafiz... aku kena jumpa dia.)"
+                          ],
+                          "who": "player"
+                        },
+                        {
+                          "fade": "out"
+                        },
+                        {
+                          "banner": "End of Act 1",
+                          "sub": "Danial sets out to find Hafiz and make things right."
+                        },
+                        {
+                          "fade": "in"
+                        }
+                      ],
+                      "else": [
+                        {
+                          "say": [
+                            "Aduh, that's not right! Go back and look for it."
+                          ]
+                        }
                       ]
                     }
                   ],
                   "else": [
                     {
                       "say": [
-                        "Eh, Adi! You haven't seen the whole kampung yet. Go and look around."
+                        "Eh, Danial! You haven't seen the whole kampung yet. Go and look around."
                       ]
                     }
                   ]
@@ -293,16 +348,32 @@
             },
             {
               "say": [
-                "Assalamualaikum, Adi."
+                "Assalamualaikum, Danial."
               ],
               "who": "ustaz"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "x": 1,
+          "y": 1,
+          "art": "board",
+          "name": "Papan notis",
+          "talk": [
+            {
+              "say": [
+                "(Jadual kuliah maghrib. Ustaz Airil: Jaga Lidah.)"
+              ],
+              "who": "player"
             }
           ]
         }
       ]
     },
     "kebun": {
-      "name": "Kebun",
+      "name": "Wakaf",
       "edges": {
         "right": "masjid_luar",
         "down": "ara"
@@ -692,6 +763,20 @@
             }
           ],
           "name": "Motosikal"
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "art": "sign",
+          "name": "Papan tanda",
+          "talk": [
+            {
+              "say": [
+                "JALAN ARA BERJAYA",
+                "Kawasan perumahan."
+              ]
+            }
+          ]
         }
       ],
       "npcs": [
@@ -701,34 +786,47 @@
           "sprite": "nana",
           "x": 13,
           "y": 5,
-          "mark": "!star:duel",
+          "mark": "!duel",
           "talk": [
             {
-              "if": "star:duel",
+              "if": "duel",
               "then": [
                 {
                   "say": [
-                    "Rematch later! Go, your nasi lemak is getting cold."
+                    "Lain kali aku menang! Pergi la hantar nasi lemak tu."
                   ]
                 }
               ],
               "else": [
                 {
                   "say": [
-                    "Adi! You're finally awake.",
-                    "I challenge you to a DUEL! Answer my questions!"
+                    "Eh, Danial! Nak ke mana tu?",
+                    "Oh, nak hantar nasi lemak? Tapi sebelum tu, jom lawan! Tengok siapa lagi hebat!"
                   ]
+                },
+                {
+                  "say": [
+                    "Hah? Tiba-tiba je? Baiklah, aku terima cabaran kau!"
+                  ],
+                  "who": "player"
                 },
                 {
                   "minigame": "duel"
                 },
                 {
-                  "star": "duel"
+                  "set": "duel"
                 },
                 {
                   "say": [
-                    "Hmph. Not bad. Everyone's talking about Hafiz today, you know. Look around the kampung."
+                    "Hmph, okay okay, kau menang kali ni.",
+                    "Eh, kau dengar tak orang cakap pasal Hafiz? Semua orang kat Jalan Ayam Pilah tengah bercerita."
                   ]
+                },
+                {
+                  "say": [
+                    "(Jalan Ayam Pilah... gerai Uncle Sharvin pun kat sana. Turun bawah.)"
+                  ],
+                  "who": "player"
                 }
               ]
             }
@@ -959,8 +1057,8 @@
               "then": [
                 {
                   "say": [
-                    "Ah, Adi! The nasi lemak! Your mak's sambal is the best in the kampung.",
-                    "Thank you, ah. Tell her I said terima kasih."
+                    "Oh, Danial! Terima kasih sebab tolong hantar nasi lemak ni.",
+                    "Letak dekat situ dulu. Hati-hati jalan, ya!"
                   ]
                 },
                 {
@@ -976,14 +1074,14 @@
                   "then": [
                     {
                       "say": [
-                        "Busy morning! Everyone sits here and talks and talks."
+                        "Hati-hati jalan, ya!"
                       ]
                     }
                   ],
                   "else": [
                     {
                       "say": [
-                        "Morning, Adi! Where's your mak's nasi lemak today?"
+                        "Morning, Danial! Mana nasi lemak ibu kamu hari ni?"
                       ]
                     }
                   ]
@@ -1004,14 +1102,14 @@
               "then": [
                 {
                   "say": [
-                    "Has anyone asked Hafiz how he is?"
+                    "But has anyone asked Hafiz how he is?"
                   ]
                 }
               ],
               "else": [
                 {
                   "say": [
-                    "Adi! Come. Why the long face?"
+                    "Danial! Makan dulu. Why the long face?"
                   ]
                 },
                 {
@@ -1022,7 +1120,7 @@
                 },
                 {
                   "say": [
-                    "When people gossip here, I change the topic. \"Nak tambah kuih?\""
+                    "When people gossip here, I change the topic. 'Nak tambah kuih?'"
                   ]
                 },
                 {
@@ -1107,99 +1205,37 @@
               ]
             }
           ]
-        },
+        }
+      ],
+      "events": [
         {
-          "id": "hafiz",
-          "name": "Hafiz",
-          "sprite": "hafiz",
-          "x": 7,
-          "y": 4,
-          "mark": "boss",
-          "talk": [
+          "id": "gossip",
+          "x": 1,
+          "y": 5,
+          "w": 14,
+          "h": 3,
+          "script": [
             {
-              "if": "boss",
-              "then": [
-                {
-                  "say": [
-                    "Hafiz... I'm sorry. I listened to what everyone said about you, and I didn't ask you first."
-                  ],
-                  "who": "player"
-                },
-                {
-                  "say": [
-                    "...Thanks, Adi. Nobody asked me before."
-                  ]
-                },
-                {
-                  "say": [
-                    "Want me to help carry your mum's medicine tonight?"
-                  ],
-                  "who": "player"
-                },
-                {
-                  "say": [
-                    "Okay. Thank you."
-                  ]
-                },
-                {
-                  "fade": "out"
-                },
-                {
-                  "banner": "End of Act 1",
-                  "sub": "Jaga lidah. Ask before you judge."
-                },
-                {
-                  "fade": "in"
-                }
+              "emote": "pakmat",
+              "icon": "…"
+            },
+            {
+              "say": [
+                "Budak Hafiz tu malas betul. Asyik tidur dalam kelas je!"
               ],
-              "else": [
-                {
-                  "if": "star:bike",
-                  "then": [
-                    {
-                      "if": "star:hafiz",
-                      "then": [
-                        {
-                          "say": [
-                            "I know what everyone says about me."
-                          ]
-                        }
-                      ],
-                      "else": [
-                        {
-                          "say": [
-                            "Hafiz, are you okay?"
-                          ],
-                          "who": "player"
-                        },
-                        {
-                          "say": [
-                            "My mum is sick. At night I use the torchlight to fetch her water and medicine.",
-                            "So I fall asleep in class. I know what everyone says about me."
-                          ]
-                        },
-                        {
-                          "star": "hafiz"
-                        },
-                        {
-                          "say": [
-                            "(Clue noted ★)"
-                          ],
-                          "who": "player"
-                        }
-                      ]
-                    }
-                  ],
-                  "else": [
-                    {
-                      "say": [
-                        "...",
-                        "(Hafiz looks tired. He doesn't want to talk.)"
-                      ]
-                    }
-                  ]
-                }
-              ]
+              "who": "Orang kampung"
+            },
+            {
+              "say": [
+                "Entah-entah main game sampai pagi."
+              ],
+              "who": "Orang kampung"
+            },
+            {
+              "say": [
+                "(Betul ke? Hafiz tak macam tu pun...)"
+              ],
+              "who": "player"
             }
           ]
         }
@@ -1375,100 +1411,138 @@
   },
   "minigames": {
     "duel": {
-      "type": "quiz",
-      "title": "Nana's Duel (tutorial)",
-      "wrong": "Hah! Wrong! Try again.",
-      "questions": [
-        {
-          "q": "DRAFT: Which key do you press to talk to people and read signs?",
-          "choices": [
-            "Space or E",
-            "Q",
-            "Shift"
-          ],
-          "answer": 0,
-          "explain": "Space or E. Look for the ▼ above things."
-        },
-        {
-          "q": "DRAFT: Where can you learn new things in the kampung?",
-          "choices": [
-            "Signs and boards, and by talking to people",
-            "Nowhere",
-            "Only at school"
-          ],
-          "answer": 0,
-          "explain": "Read every board and talk to everyone!"
-        }
+      "type": "match",
+      "title": "Lawan! Nana's Duel",
+      "prompt": "Tutorial: match each control to what it does.",
+      "pairs": [
+        [
+          "Arrow keys / WASD",
+          "Walk"
+        ],
+        [
+          "Space / E",
+          "Talk, read, pick up"
+        ],
+        [
+          "▼",
+          "Something you can check"
+        ],
+        [
+          "★",
+          "A clue about Hafiz"
+        ]
       ],
-      "source": "DRAFT tutorial: content team to replace",
-      "success": "Okay okay, you win this time."
+      "source": "Controls tutorial",
+      "success": "Okay okay, kau menang!"
     },
     "boss": {
       "type": "quiz",
       "title": "Ustaz Airil's Quiz",
+      "leaveOnWrong": true,
       "wrong": "Aduh, that's not right! Go back and look for it.",
       "questions": [
         {
-          "q": "What is ghibah?",
+          "q": "You say something true about a friend, but he'd dislike it. What is it?",
           "choices": [
-            "Saying something true about a person that they would dislike",
-            "Saying something untrue about a person",
-            "Telling a teacher you are worried about a friend"
+            "Ghibah",
+            "Fitnah",
+            "Namimah"
           ],
           "answer": 0,
-          "explain": "Betul! So you were listening! Even if it's true, it's still ghibah."
+          "explain": "Betul! So you were listening!"
         },
         {
-          "q": "What is fitnah?",
+          "q": "And if it's not true?",
           "choices": [
-            "Keeping a secret",
-            "Saying something about a person that is not true",
-            "Changing the topic"
+            "Amanah",
+            "Fitnah",
+            "Ghibah"
           ],
           "answer": 1,
           "explain": "Betul! So you were listening!"
         },
         {
-          "q": "Someone tells Pak Long that Pak Su hates him, to make them fight. What is that called?",
+          "q": "Which surah tells us not to do ghibah?",
           "choices": [
-            "Amanah",
+            "Al-Fatihah",
+            "Al-Hujurat",
+            "Al-Ikhlas"
+          ],
+          "answer": 1,
+          "explain": "Betul! So you were listening!"
+        },
+        {
+          "q": "What is ghibah compared to eating?",
+          "choices": [
+            "Rotten fruit",
+            "A dead brother's flesh",
+            "Stolen food"
+          ],
+          "answer": 1,
+          "explain": "Betul! So you were listening!"
+        },
+        {
+          "q": "You hear shocking news. What's first?",
+          "choices": [
+            "Tell everyone",
+            "Check if it's true",
+            "Post it online"
+          ],
+          "answer": 1,
+          "explain": "Betul! So you were listening!"
+        },
+        {
+          "q": "Carrying stories to make people fight?",
+          "choices": [
             "Namimah",
+            "Amanah",
             "Sabar"
           ],
-          "answer": 1,
-          "explain": "Betul! That's namimah."
-        },
-        {
-          "q": "Surah Al-Hujurat, verse 12 compares ghibah to...",
-          "choices": [
-            "Eating the flesh of your dead brother",
-            "Breaking a promise",
-            "Being late for school"
-          ],
           "answer": 0,
-          "explain": "Betul! Allah tells us not to do ghibah."
+          "explain": "Betul! So you were listening!"
         },
         {
-          "q": "Your friend tells you a secret. A secret is an...",
+          "q": "Your friends start gossiping. What can you do?",
           "choices": [
-            "Amanah",
-            "Ghibah",
-            "Fitnah"
-          ],
-          "answer": 0,
-          "explain": "Betul! Keep it."
-        },
-        {
-          "q": "You are worried about a friend. Is telling a teacher you trust gossip?",
-          "choices": [
-            "Yes, it's always gossip",
-            "No, telling someone who can help is different"
+            "Join in",
+            "Change the topic",
+            "Gossip louder"
           ],
           "answer": 1,
-          "explain": "Betul! That's asking for help, not gossip."
+          "explain": "Betul! So you were listening!"
+        },
+        {
+          "q": "You have nothing good to say?",
+          "choices": [
+            "Stay silent",
+            "Say it anyway",
+            "Make something up"
+          ],
+          "answer": 0,
+          "explain": "Betul! So you were listening!"
+        },
+        {
+          "q": "You gossiped and regret it. What's first?",
+          "choices": [
+            "Ask Allah for forgiveness",
+            "Hide it",
+            "Blame someone else"
+          ],
+          "answer": 0,
+          "explain": "Betul! So you were listening!"
+        },
+        {
+          "q": "A friend tells you a harmless secret?",
+          "choices": [
+            "Tell one friend only",
+            "Keep it",
+            "Tell the whole kampung"
+          ],
+          "answer": 1,
+          "explain": "Betul! So you were listening!"
         }
       ],
-      "source": "Sahih Muslim 2589; Surah Al-Hujurat 49:12 (content team draft)",
+      "source": "Sahih Muslim 2589 · Surah Al-Hujurat 49:12 · lessons from Pak Mat, Mak Cik Kiah and Amir",
       "success": "Alhamdulillah, you remembered!"
     }
   },
@@ -1486,6 +1560,20 @@
       "fps": 4,
       "w": 96,
       "h": 64
+    }
+  },
+  "sprites": {
+    "danial": {
+      "w": 28,
+      "h": 48
+    },
+    "nana": {
+      "w": 28,
+      "h": 48
+    },
+    "airil": {
+      "w": 28,
+      "h": 48
     }
   }
 }

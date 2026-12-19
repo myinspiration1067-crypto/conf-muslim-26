@@ -82,7 +82,7 @@ function match(g) {
         if (b.disabled) return;
         if (side === 'left') { box.querySelectorAll('.left .btn').forEach((x) => x.classList.remove('primary')); picked = b; b.classList.add('primary'); return; }
         if (!picked) { status.textContent = 'Pick one on the left first.'; return; }
-        if (picked.dataset.key === key) {
+        if (picked.dataset.key === String(key)) {
           for (const x of [picked, b]) { x.classList.remove('primary'); x.classList.add('good'); x.disabled = true; }
           picked = null; matched += 1; status.textContent = '';
           if (matched === g.pairs.length) finish(box, g, resolve);
@@ -100,7 +100,7 @@ function quiz(g) {
   return new Promise((resolve) => {
     const box = open(`<h2>${esc(g.title)}</h2><p class="prompt q"></p><div class="grid"></div><div class="status"></div>${sourceLine(g)}`, true);
     const qEl = box.querySelector('.q'), grid = box.querySelector('.grid'), status = box.querySelector('.status');
-    let qi = 0;
+    let qi = g.leaveOnWrong ? (g._at || 0) : 0;
     const ask = () => {
       const q = g.questions[qi];
       qEl.textContent = `${qi + 1}/${g.questions.length}. ${q.q}`; grid.innerHTML = ''; status.textContent = '';
@@ -110,8 +110,12 @@ function quiz(g) {
           if (ci === q.answer) {
             b.classList.add('good'); grid.querySelectorAll('.btn').forEach((x) => (x.disabled = true));
             status.textContent = q.explain || 'Correct!';
-            setTimeout(() => { qi += 1; qi < g.questions.length ? ask() : finish(box, g, resolve); }, 1400);
-          } else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); status.textContent = g.wrong || 'Not quite, try again.'; }
+            setTimeout(() => { qi += 1; if (qi >= g.questions.length) g._at = 0; qi < g.questions.length ? ask() : finish(box, g, resolve); }, 1400);
+          } else {
+            b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); status.textContent = g.wrong || 'Not quite, try again.';
+            // leaveOnWrong: send the player back out to find the answer; next time the quiz resumes at this question
+            if (g.leaveOnWrong) { g._at = qi; grid.querySelectorAll('.btn').forEach((x) => (x.disabled = true)); setTimeout(() => { close(); resolve(false); }, 1800); }
+          }
         };
         grid.append(b);
       });
