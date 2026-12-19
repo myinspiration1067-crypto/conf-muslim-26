@@ -119,3 +119,4 @@ canvas.catch { width: 100%; max-width: 720px; image-rendering: pixelated; border
 .menu-box .btn { text-align: left; }
 .menu-box .btn.locked { opacity: .45; }
 .text.arabic { font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif; font-size: 22px; line-height: 1.8; }
+canvas.boss { cursor: none; }

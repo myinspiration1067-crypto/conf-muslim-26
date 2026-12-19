@@ -1246,7 +1246,8 @@
                 {
                   "say": [
                     "...Thanks, Danial. Nobody asked me before."
-                  ]
+                  ],
+                  "who": "hafiz"
                 },
                 {
                   "say": [
@@ -1257,7 +1258,8 @@
                 {
                   "say": [
                     "Okay. Thank you."
-                  ]
+                  ],
+                  "who": "hafiz"
                 },
                 {
                   "set": "ended"
@@ -1276,10 +1278,63 @@
                   "fade": "in"
                 },
                 {
+                  "wait": 600
+                },
+                {
+                  "sfx": "alert"
+                },
+                {
+                  "shake": 350
+                },
+                {
+                  "emote": "player",
+                  "icon": "!"
+                },
+                {
+                  "emote": "hafiz",
+                  "icon": "?"
+                },
+                {
                   "say": [
-                    "Thank you for playing Act 1! Act 2 is coming soon."
+                    "DANIAL! Danial, wait!"
+                  ],
+                  "who": "Nana"
+                },
+                {
+                  "say": [
+                    "Someone posted a photo of Hafiz's mum at the clinic in the kampung WhatsApp group.",
+                    "Everyone is forwarding it... and people are adding things that aren't true."
+                  ],
+                  "who": "Nana"
+                },
+                {
+                  "say": [
+                    "..."
+                  ],
+                  "who": "hafiz"
+                },
+                {
+                  "say": [
+                    "(A phone can spread gossip faster than a whole warung.)",
+                    "(This time I'm not staying quiet.)"
+                  ],
+                  "who": "player"
+                },
+                {
+                  "fade": "out"
+                },
+                {
+                  "banner": "To be continued...",
+                  "sub": "Act 2: Think Before You Share (coming soon)"
+                },
+                {
+                  "say": [
+                    "Thank you for playing Act 1! Your progress is saved. Act 2 is coming soon."
                   ],
                   "who": ""
+                },
+                {
+                  "fade": "in"
                 }
               ],
               "else": [
@@ -1911,10 +1966,9 @@
       }
     },
     "boss": {
-      "type": "quiz",
-      "title": "Ustaz Airil's Quiz",
-      "leaveOnWrong": true,
-      "wrong": "Oops, that's not right! Go back and look for it.",
+      "type": "boss",
+      "title": "Ustaz Airil's Challenge",
+      "wrong": "Go and look around the kampung again, then come back.",
       "questions": [
         {
           "q": "You say something true about a friend, but he'd dislike it. What is it?",
@@ -1924,7 +1978,7 @@
             "Namimah"
           ],
           "answer": 0,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "And if it's not true?",
@@ -1934,7 +1988,7 @@
             "Ghibah"
           ],
           "answer": 1,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "Which surah tells us not to do ghibah?",
@@ -1944,7 +1998,7 @@
             "Al-Ikhlas"
           ],
           "answer": 1,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "What is ghibah compared to eating?",
@@ -1954,7 +2008,7 @@
             "Stolen food"
           ],
           "answer": 1,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "You hear shocking news. What's first?",
@@ -1964,7 +2018,7 @@
             "Post it online"
           ],
           "answer": 1,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "Carrying stories to make people fight?",
@@ -1974,7 +2028,7 @@
             "Sabar"
           ],
           "answer": 0,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "Your friends start gossiping. What can you do?",
@@ -1984,7 +2038,7 @@
             "Gossip louder"
           ],
           "answer": 1,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "You have nothing good to say?",
@@ -1994,7 +2048,7 @@
             "Make something up"
           ],
           "answer": 0,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "You gossiped and regret it. What's first?",
@@ -2004,7 +2058,7 @@
             "Blame someone else"
           ],
           "answer": 0,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         },
         {
           "q": "A friend tells you a harmless secret?",
@@ -2014,11 +2068,20 @@
             "Tell the whole kampung"
           ],
           "answer": 1,
-          "explain": "Correct! So you were listening!"
+          "explain": "Correct!"
         }
       ],
       "source": "Sahih Muslim 2589 · Surah Al-Hujurat 49:12 · lessons from Pak Mat, Mak Cik Kiah and Amir",
-      "success": "Alhamdulillah, you remembered!"
+      "success": "Alhamdulillah, you remembered!",
+      "hearts": 5,
+      "player": {
+        "name": "Danial",
+        "img": "assets/danial.png"
+      },
+      "boss": {
+        "name": "Ustaz Airil",
+        "img": "assets/airil.png"
+      }
     }
   },
   "cinematics": {
@@ -2109,7 +2172,7 @@
       "until": "ended"
     },
     {
-      "text": "Act 1 complete. Thank you for playing!",
+      "text": "Act 1 complete. To be continued in Act 2!",
       "until": "never"
     }
   ],

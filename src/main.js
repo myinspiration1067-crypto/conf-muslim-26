@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import content from '../content/act1.json';
 import { isOpen } from './ui.js';
+import { lessons } from './ui.js';
 import { state, run, has, snapshot, writeSave, readSave, applySave } from './script.js';
 import { sfx, toggleMute, isMuted } from './audio.js';
 import './style.css';
@@ -293,6 +294,8 @@ pad.querySelectorAll('button').forEach((b) => {
   const set = (v) => (e) => { e.preventDefault(); touch[d] = v; };
   b.addEventListener('pointerdown', set(true)); b.addEventListener('pointerup', set(false)); b.addEventListener('pointerleave', set(false));
 });
+
+lessons.list = content.knowledge || [];
 
 // ---------- boot: title menu, acts, save slots ----------
 let bootData = null;
